@@ -1,0 +1,34 @@
+Balanced-period lemma: 530 primitive binary words of periods 2..13 meet the premise
+F_2, n=2: 35 pencils
+  first full length (0 = no hit through q+1): [(0, 23), (2, 6), (3, 6)]
+  ranks at the three points of each extremal pencil: [((1, 1, 2), 6)]
+  similarity orbit of type I: 6
+  exact comparison of orbits and enumerated pencils: OK
+F_2, n=3: 43435 pencils
+  first full length (0 = no hit through q+1): [(0, 22435), (4, 15288), (5, 3696), (6, 1680), (7, 336)]
+  ranks at the three points of each extremal pencil: [((1, 2, 3), 336)]
+  similarity orbit of type I: 168
+  similarity orbit of type II: 168
+  exact comparison of orbits and enumerated pencils: OK
+Type I, n=2, primes 2,3,5,7,11: first full length 3, last two ranks [3, 4]
+Type I, n=3, primes 2,3,5,7,11: first full length 7, last two ranks [8, 9]
+Type II, n=3, primes 2,3,5,7,11: first full length 7, last two ranks [8, 9]
+Type second, n=3, primes 2,3,5,7,11: first full length 6, last two ranks [8, 9]
+Type I, n=4, primes 2,3,5,7,11: first full length 13, last two ranks [15, 16]
+Type II, n=4, primes 2,3,5,7,11: first full length 13, last two ranks [15, 16]
+Type second, n=4, primes 2,3,5,7,11: first full length 12, last two ranks [15, 16]
+Type I, n=5, primes 2,3,5,7,11: first full length 21, last two ranks [24, 25]
+Type II, n=5, primes 2,3,5,7,11: first full length 21, last two ranks [24, 25]
+Type second, n=5, primes 2,3,5,7,11: first full length 20, last two ranks [24, 25]
+Type I, n=6, primes 2,3,5,7,11: first full length 31, last two ranks [35, 36]
+Type II, n=6, primes 2,3,5,7,11: first full length 31, last two ranks [35, 36]
+Type second, n=6, primes 2,3,5,7,11: first full length 30, last two ranks [35, 36]
+Type I, n=7, primes 2,3,5,7,11: first full length 43, last two ranks [48, 49]
+Type II, n=7, primes 2,3,5,7,11: first full length 43, last two ranks [48, 49]
+Type second, n=7, primes 2,3,5,7,11: first full length 42, last two ranks [48, 49]
+Type I, n=8, primes 2,3,5,7,11: first full length 57, last two ranks [63, 64]
+Type II, n=8, primes 2,3,5,7,11: first full length 57, last two ranks [63, 64]
+Type second, n=8, primes 2,3,5,7,11: first full length 56, last two ranks [63, 64]
+Type I, n=9, primes 2,3,5,7,11: first full length 73, last two ranks [80, 81]
+Type II, n=9, primes 2,3,5,7,11: first full length 73, last two ranks [80, 81]
+Type second, n=9, primes 2,3,5,7,11: first full length 72, last two ranks [80, 81]

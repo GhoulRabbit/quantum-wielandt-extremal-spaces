@@ -1,0 +1,1867 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[hmargin=27mm,top=23mm,bottom=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,needspace,fontspec,unicode-math,microtype}
+\usepackage[hidelinks]{hyperref}
+\setmainfont{Times New Roman}
+\setmathfont{texgyretermes-math.otf}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{6bp}
+\setlength{\parindent}{1.15em}
+\raggedbottom
+\widowpenalty=6500
+\clubpenalty=6500
+\AtBeginDocument{\fontsize{12bp}{19bp}\selectfont}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\im}{im}
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\Ad}{Ad}
+\DeclareMathOperator{\adj}{adj}
+\DeclareMathOperator{\Span}{span}
+\newcommand{\g}{\mathfrak g}
+\newcommand{\s}{\mathfrak{sl}}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\FF}{\mathbb F}
+\newcommand{\C}{\mathbb C}
+\newcommand{\ZZ}{\mathbb Z}
+
+\hypersetup{pdftitle={The sharp quantum Wielandt inequality and its equality cases over arbitrary fields},pdfauthor={Zirun Nie},pdflang={en}}
+\begin{document}
+\begin{center}
+{\fontsize{19bp}{23bp}\selectfont\bfseries The sharp quantum Wielandt inequality\\
+and its equality cases over arbitrary fields\par}
+\vspace{6pt}{\large Zirun Nie\par}
+{\small Qiuzhen College, Tsinghua University\par}
+\vspace{3pt}Version 1.0, 26 December 2026
+\end{center}
+
+\noindent\textbf{Abstract.}
+We classify all primitive matrix spaces attaining the sharp quantum
+Wielandt bound \(n^2-n+1\) over every field. There are two similarity
+classes in each size \(n\ge3\), both pencils containing a rank-one
+matrix. This answers Yu's extremal question and extends his complex
+bound to positive characteristic. A dual flag controls the kernel of
+a singular matrix. In the nilpotent case an eigenline and a trace
+pairing force balanced periodic words and a determinant identity.
+Excluding rank-one matrices gives the sharp bound \(n^2-n\) for
+\(n\ge3\). We also classify extremal channels up to unitary conjugacy.
+
+\section{Products of a prescribed length}
+
+For a subspace \(S\subseteq M_n(F)\) over a field \(F\), denote by
+\(S^j\) the span of the products of exactly \(j\) members of \(S\),
+with \(S^0=FI\). Products of subspaces will always include taking the
+linear span. Call \(S\) primitive if \(S^j=M_n(F)\) for some \(j>0\).
+Write \(\ell(S)\) for the least such \(j\) and \(w_F(n)\) for the
+largest value of \(\ell(S)\) among primitive spaces. We call a
+two-dimensional space a pencil.
+
+\begin{theorem}\label{thm:main}
+For every field \(F\) and every positive integer \(n\),
+\[
+                         w_F(n)=n^2-n+1.
+\]
+For \(n\ge2\), two matrices suffice to attain the bound.
+\end{theorem}
+
+For \(n\ge2\) fix a basis \(e_0,\ldots,e_{n-1}\)
+and let \(J e_i=e_{i+1}\) for \(0\le i<n-1\), \(J e_{n-1}=0\).
+With \(e_i^*\) the dual basis, put
+\begin{align*}
+ S_{\rm I}&=\Span\{J,\ e_0(e_{n-2}^*+e_{n-1}^*)\},\\
+ S_{\rm II}&=\Span\{C,\ e_0e_{n-1}^*\},
+ & C&=J-\Bigl(\sum_{i=1}^{n-1}e_i\Bigr)e_{n-1}^* .
+\end{align*}
+
+\begin{theorem}\label{thm:eq}
+For \(n\ge3\), the primitive spaces in \(M_n(F)\) attaining
+\(w_F(n)\) are exactly the conjugates over \(F\) of \(S_{\rm I}\)
+and \(S_{\rm II}\). The two classes are distinct. In size two
+there is exactly one class, represented by \(S_{\rm I}\).
+\end{theorem}
+
+In particular, for \(n\ge2\) equality forces a rank-one generator
+and a two-dimensional space, with no hypothesis on the ranks or
+the number of generators. In both classes the last proper power is a
+hyperplane. The proof specifies its missing linear functional.
+
+A translation-invariant matrix product state assigns to a boundary
+matrix \(X\) the amplitudes \(\tr(XA_{i_1}\cdots A_{i_j})\) on \(j\)
+sites. The map is injective exactly when \(S^j=M_n\) for the
+span \(S\) of the local matrices. A shorter product changes the number
+of sites. This explains why a bound for words of length \emph{at most}
+\(j\) does not directly give the desired result.
+
+Pérez-García, Verstraete, Wolf and Cirac asked for a quadratic bound
+in their Appendix A, Conjecture 2 \cite{PG}. Sanz, Pérez-García, Wolf
+and Cirac obtained polynomial bounds \cite{Sanz}. Michałek and Shitov
+proved an \(O(n^2\log n)\) bound \cite{MS}. Shitov then proved the
+quadratic bound over arbitrary fields and posed the exact problem
+over \(\C\) \cite[Question 2]{Shpre}. The published bound is
+\(n^2+2n-3\) \cite{Sh}. Yu constructed a pair over every field with
+index \(n^2-n+1\) for \(n\ge3\) \cite{YuL} and established the matching
+upper bound over \(\C\) \cite[Theorem 1]{Yu}. Section 10 of the latter
+preprint leaves both the arbitrary-field bound and the classification
+of extremal pencils open.
+
+In sizes \(n\ge3\) the two examples are the families of Vats \cite[Theorem 4.1]{Vats}.
+In his first pair take the successive images of \(e_0+e_1\)
+under the shift as basis. In his second pair take the successive
+images of \(e_1\) under the second generator. A nonzero scalar
+factor of a generator is immaterial. For the second family Vats gave
+the lower bound in every dimension and verified equality through
+dimension seven. The cyclic simplex construction of \cite[Section 4]{TS}
+is the same pencil, obtained by subtracting \(e_0e_{n-1}^*\) from
+\(C\). The classification for a nilpotent generator paired with a
+rank-one generator appears in \cite{Qian}. We use the short-return
+estimate of \cite{Short,TS} and the pure cycle argument of
+\cite[Section 5]{TS}, giving the details over arbitrary fields.
+See also the rank-one upper bound in \cite{Kuang}.
+
+\smallskip
+\noindent\textit{Structure of the proof.}
+Let \(q=n^2-n+1\), \(L=q-1\). We study a primitive space
+with \(S^L\) proper. If a singular matrix has a nonzero eigenvalue,
+projecting onto its invertible part gives a flag with one new
+dimension at each step. Its dual forces a cyclic basis and a
+rank-one matrix in \(S\) (Section~\ref{sec:stable}).
+
+The other case is subtler. We adapt Yu's row flags and commutator
+count \cite[Sections 3--4]{Yu}, based on Shitov's periodic words
+\cite[Section 4]{Shpre}. At equality a row may lie one step
+outside a cycle, and the commutator count can lose one dimension.
+A trace pairing recovers the latter loss. Evaluation on an eigenline
+then gives all short dimensions without differentiating eigenvalues.
+These dimensions exclude the extra row and force balanced periods.
+For a singular member of corank \(a\), balance makes each entry of
+the \(n\)-th power vanish to order at least \(a\). Summing these
+orders gives a determinant identity, and its first variation gives
+an invariant layer too early. In positive characteristic the
+invariant-layer argument uses power series of idempotents, whose
+coefficients are solved for with multipliers \(1\) and \(-1\).
+
+Working over the algebraic closure is essential to this proof.
+For example, consider the three-by-three matrices given by columns
+\(A=(e_1,0,e_0)\), \(B=(0,e_0+e_2,e_0)\).
+Their determinant polynomial is \(\det(sA+tB)=st(s+t)\).
+Over \(\FF_2\) every member is singular. Nevertheless the pencil
+is primitive and has index six, just one below the maximum,
+as we prove in Section~\ref{sec:second}.
+
+It remains to classify spaces containing a rank-one matrix \(uv\).
+The first nonzero \(vS^{g-1}u\) must occur at \(g=n-1\) or \(n\).
+In the first case the last proper power forces a nilpotent companion
+matrix. In the second, a single missing return length determines
+every companion coefficient. In both cases we exclude all additional
+generators before descending the resulting similarity to \(F\).
+
+\section{The invertible part of a singular matrix}\label{sec:stable}
+
+Field extension preserves every \(\dim S^j\), by the rank of the matrix
+whose columns list the entries of the words. We may thus work over
+an algebraically closed field \(K\), putting \(V=K^n\) and
+\(M=\End_K(V)\). The only matrices commuting with \(S\) are scalars,
+and \(S\) acts irreducibly on columns and on rows, since some power
+is \(M\). In particular \(SV=V\) and \(V^*S=V^*\), so fullness at
+one length persists. Until the small cases are treated we take
+\(n\ge3\), \(S\) primitive and \(\ell(S)\ge q\).
+For \(U\subseteq V\) and \(W\subseteq V^*\), write \(UW\)
+for the span of the outer products with factors in \(U,W\).
+
+\begin{lemma}\label{lem:core}
+If \(C\in S\) is singular and has a nonzero eigenvalue, zero is a
+simple root of its characteristic polynomial. For nonzero \(x,y\)
+such that \(Cx=0=yC\) one has
+\[
+                     S^L=\{Z\in M:yZx=0\}.
+\]
+\end{lemma}
+
+\begin{proof}
+We sharpen the projection argument of \cite[Lemma 2(b)]{Sanz}.
+Let \(P\) project onto the sum of the nonzero generalized
+eigenspaces of \(C\) along its generalized zero eigenspace, and
+write \(r=\rank P\). The inclusion \(C P S^j\subseteq P S^{j+1}\)
+forces strict dimension growth up to \(rn\), since \(C\) acts
+invertibly on \(PV\) and equality persists under right multiplication.
+Thus \(P S^{rn-1}=PM\). The power \(C^{n-r}\) kills the complementary
+space, so \(S^{rn-1+n-r}\) contains \((PV)V^*\).
+The spaces \(S^iPV\) are nested by \(CPV=PV\) and grow strictly
+until full. Hence
+\[
+                 q\le\ell(S)\le rn-1+2(n-r)=q-(n-2)(n-1-r).
+\]
+This gives \(r=n-1\). The space \(S^L\) contains
+\((\im C)V^*\) and, by transposition, \(V(V^*C)\). Their sum is
+the indicated hyperplane, which proves the claim by properness.
+\end{proof}
+
+
+\subsection{A singular matrix with a nonzero eigenvalue forces rank one}
+
+\begin{proposition}\label{prop:stable}
+Let \(S\subseteq M_n(K)\), \(n\ge3\), have \(\ell(S)\ge q\).
+If \(S\) contains a singular matrix with a nonzero eigenvalue, it
+contains a rank-one matrix.
+\end{proposition}
+
+\begin{proof}
+Use Lemma~\ref{lem:core} and put \(r=n-1\). Write
+\(V=U\oplus Kx\), with \(U=\im C\), \(yx=1\) and \(yU=0\).
+In these coordinates
+\[
+           C=\begin{pmatrix}D&0\\0&0\end{pmatrix},
+    \qquad P=\begin{pmatrix}I_r&0\end{pmatrix}
+\]
+where \(D\) is invertible and now \(P\) maps \(V\) onto \(U\).
+The proof of Lemma~\ref{lem:core} gives
+\begin{equation}\label{eq:proj}
+                \dim P S^j=j+1 \qquad(0\le j\le L-1).
+\end{equation}
+Indeed, reaching dimension \(L=rn\) at \(j\le L-2\) would
+fill the whole algebra by \(j+2\). If the map \(Z\mapsto PZ\)
+has a nonzero kernel on \(S\), it already gives rank one.
+Otherwise \(\dim S=2\). Choose a second generator
+\[
+             A=\begin{pmatrix}H&b\\c&d\end{pmatrix}
+\]
+where \(b,c\ne0\) by irreducibility. Also \(d\ne0\), since
+\(0=yA S^{L-1}x\) and \(P S^{L-1}\) is full.
+
+\smallskip
+\noindent\textit{The dual sequence.}
+Inside \(\operatorname{Hom}(V,U)\) the spaces
+\(W_j=D^{-j}P S^j\) are nested. Since \(yAC S^{L-2}x=0\),
+the hyperplane \(W_{L-2}\) is killed by \(Z\mapsto cD^{L-1}Zx\).
+Write
+\[
+     a_i=c D^{L-1-i},\qquad V_i=S^i x,\qquad
+     G_k=\sum_{i=0}^k V_i a_i\subseteq\operatorname{Hom}(U,V).
+\]
+In the trace pairing \(G_k\) kills \(W_{L-2-k}\) for \(0\le k\le L-2\).
+Indeed \(D^{-i}W_{L-2-k}S^i\subseteq W_{L-2}\) for \(i\le k\).
+Thus \(\dim G_k\le k+1\) by \eqref{eq:proj}. No two successive
+spaces here can agree. Equality would persist by
+\(G_{k+1}=G_0+S G_k D^{-1}\). But for every sufficiently large
+\(i\) the summand \(V_i a_i=V a_i\) does not annihilate \(P\),
+whereas \(P\in W_0\). Hence
+\begin{equation}\label{eq:dual}
+                 \dim G_k=k+1\qquad(0\le k\le L-2).
+\end{equation}
+In particular \(c\) is cyclic for \(D\), since otherwise
+\(\dim G_{L-2}\le n(r-1)<L-1\). By transposition \(b\) is cyclic
+as well.
+
+Put \(h=Ax\), \(x_0=x,\ x_1=h\), and
+\(x_i=C^{i-1}h=D^{i-1}b\) for \(i\ge2\), viewing \(U\) as a
+subspace of \(V\). Then \(x_0,\ldots,x_r\) form a basis and
+\(x_i\in V_i\). By \eqref{eq:dual}, \(G_r\) has basis
+\(x_i a_i\) for \(0\le i\le r\). Consequently
+\[
+       V_j\subseteq\Span\{x_i:0\le i\le j,\ a_i\parallel a_j\}
+                                    \qquad(0\le j\le r).
+\]
+Here \(a_i\parallel a_j\) means proportionality. By cyclicity this
+is equivalent to \(D^{j-i}\) being scalar. Let \(p\) be the least
+positive exponent giving a scalar, or infinity if none exists.
+Then \(p\ge r\). It follows that \(V_j=Kx_j\) through \(j=r\).
+The only possible extra direction, \(x\) at \(j=r\) when \(p=r\),
+would give \(x\in S^L x\) because \(r\mid L\), contrary to
+\(yS^Lx=0\).
+
+\smallskip
+\noindent\textit{The first return to the kernel.}
+Set \(s_i=c D^i b\). From \(A h\in K D b\) we obtain
+\(s_0=-d^2\ne0\). Similarly \(s_i=0\) for \(1\le i\le r-2\)
+by applying \(A\) to \(x_{i+1}\). We claim
+\[
+                V_n=K D^r b,\qquad s_{r-1}=0.
+\]
+Otherwise \(V_n\) has dimension at least two. By \eqref{eq:dual}
+the intersection \(V_n a_n\cap G_r\) is nonzero. In the basis
+\(x_i a_i\) of \(G_r\) this requires \(p=n\) or \(p=r\).
+In the first case \(V_n\) contains \(x\), impossible since \(n\mid L\).
+In the second case it contains \(h\) and \(D^r b\), a multiple of
+\(b\). Since \(h=b+d x\), we again get \(x\in V_n\).
+Thus \(V_n=K D^r b\), and the last coordinate of \(A x_r\) gives
+\(s_{r-1}=0\). In particular \(s_r\ne0\), since in
+\(D^r b=\sum_{i=0}^{r-1} t_i D^i b\) we have \(t_0\ne0\) and
+\(s_r=t_0 s_0\). The same reasoning applies to the transpose.
+
+\smallskip
+\noindent\textit{Two successive nonzero moments.}
+We show \(s_{r+1}\ne0\). First \(p=r\) is impossible.
+Choose \(\lambda\) so that \(B=A-\lambda C\) kills \(h\).
+Then \(Bx=h\) and \(Bb=-d h\). If \(D^r\) were scalar, the word
+\(C^r B\) would take \(x\) to a nonzero multiple of \(b\), and
+both \(C^r B\) and \(C^r\) would preserve the line \(Kb\) with
+nonzero action. Apply \(C^r B\) to \(x\), then \(r-2\) more such
+blocks, then \(C^r\) and finally \(B\). The result is a nonzero
+multiple of \(h\), contradicting \(y S^L x=0\) at length
+\((r-1)(r+1)+r+1=L\).
+For \(r=2\) the identity \(s_3=t_1 s_2\) now proves the claim,
+since \(t_1=0\) would give scalar \(D^2\).
+
+Suppose \(r\ge3\). We have \(\dim V_{n+1}\ge2\) because it
+contains \(D^{r+1} b\) and \(A D^r b\), whose last coordinate is
+\(s_r\ne0\). Thus \(V_{n+1}a_{n+1}\) meets \(G_n\) nontrivially.
+We prove \(p\le n+1\). If \(p>n+1\), all the rows
+\(a_0,\ldots,a_{n+1}\) are pairwise nonproportional. Write
+\[
+       w a_{n+1}=\sum_{i=0}^{r} u_i x_i a_i+u_n x_n a_n,
+            \qquad 0\ne w\in V_{n+1},
+\]
+using \eqref{eq:dual} and \(V_n=Kx_n\).
+Then \(u_n\ne0\) by independence of the \(x_0,\ldots,x_r\).
+Both the \(x_0\) and \(x_1\) coefficients of \(x_n=D^r b\)
+are nonzero, since \(t_0\ne0\) and \(b=h-dx\).
+Comparing these two coefficients in the display shows that
+\(a_0,a_1\) both lie in \(\Span\{a_n,a_{n+1}\}\).
+These two planes therefore agree. But \(a_{i+1}=a_iD^{-1}\)
+and \(a_0,a_1,a_2\) are independent, so \(a_n\parallel a_0\),
+a contradiction.
+
+If \(p=n+1\), then \(p\mid L-2\), giving
+\(0=yAC^{L-2}Ax=s_{L-2}\ne0\) since \(s_0\ne0\).
+Only \(p=n=r+1\) remains, so \(s_{r+1}\) is a nonzero multiple
+of \(s_0\), as claimed.
+
+\smallskip
+\noindent\textit{Recovery of the rank-one generator.}
+The descriptions of \(V_2,\ldots,V_n\) and their transposes give
+scalars \(\lambda_i,\mu_i\) for \(0\le i<r\) such that
+\[
+ \begin{split}
+    H D^i b &=\lambda_i D^{i+1} b-\delta_{i0}d b,\\
+    c D^i H &=\mu_i c D^{i+1}-\delta_{i0}d c.
+ \end{split}
+\]
+Compute \(c D^j H D^i b\) in both ways. For \(i+j=r-1,r\)
+the correction terms vanish since \(s_1,\ldots,s_{r-1}=0\),
+and \(s_{i+j+1}\ne0\). Thus \(\lambda_i=\mu_j\) on these two
+antidiagonals. They link every coefficient to a common value
+\(\lambda\). The matrix \(A-\lambda C\) kills \(D^i b\) for
+\(1\le i<r\), sends \(b\) to \(-d h\), and sends \(x\) to \(h\).
+It has rank one by cyclicity of \(b\).
+\end{proof}
+
+
+\section{Row sequences and their periods}\label{sec:rows}
+
+From here to the end of Section~\ref{sec:balance} suppose that
+\(S\) contains no rank-one matrix. Proposition~\ref{prop:stable}
+then forces every singular member to be nilpotent.
+
+Fix an ordered basis of \(S\). Starting at a nonzero row, multiply
+by the first letter of the basis giving a nonzero row and repeat.
+Call the resulting infinite word the sequence of the row. A prefix
+of length \(j\) is the lexicographically first word of that length
+acting nontrivially on the row. Indeed no nonzero row is killed by
+the whole of \(S\).
+
+\begin{lemma}[Row flags, after Yu]\label{lem:flags}
+The distinct sequences form a finite set of size \(m\le n\), closed
+under the left shift \(\sigma\). They have positive multiplicities
+\(r_s\) summing to \(n\) and satisfying \(r_s\le r_{\sigma s}\).
+The sequences are distinguished by prefixes of length \(m-1\).
+For a cycle of length \(p\) the common multiplicity \(r\) gives
+\(p\) independent \(r\)-dimensional row spaces \(R_c\), indexed by
+its phases. Every nonzero row in \(R_c\) has sequence \(c\).
+The first letter of \(c\) maps \(R_c\) isomorphically onto
+\(R_{\sigma c}\).
+\end{lemma}
+
+\begin{proof}
+For a sequence \(s\), let \(H_s\) consist of zero and the rows with
+sequence at least \(s\). It is the common left kernel of all words
+preceding the respective prefixes of \(s\). Define \(H_s^+\) with
+strict inequality. It too is a subspace, since two rows of later
+sequence both kill all words up to the prefix of \(s\) at a sufficiently
+large length. Each realized sequence gives a strict step
+\(H_s\supsetneq H_s^+\). This proves finiteness, and the dimensions
+\(r_s=\dim H_s/H_s^+\) sum to \(n\). The first letter induces an injection
+of this quotient into the quotient for \(\sigma s\). A later sequence
+either starts with a later letter or has a later tail.
+
+Partition the sequences by their length-\(j\) prefixes. If one refinement
+leaves the partition unchanged, all further refinements do as well,
+by deleting the first letter. Hence \(h=m-1\) letters suffice. For the
+prefix \(w_s\) of length \(h\), multiplication kills \(H_s^+\) and has
+rank \(r_s\) on \(H_s\). For a phase \(c\) on a cycle set
+\[
+                  R_c=H_s w_s,\qquad s=\sigma^{-h}c
+\]
+using the inverse shift on that cycle. All its nonzero rows have
+sequence \(c\). Appending the next letter and removing the first
+step of the prefix shows that its image lies in \(R_{\sigma c}\).
+Equality follows by the rank. The spaces are independent since
+a prefix for the earliest sequence in a nontrivial sum kills all
+the later terms.
+\end{proof}
+
+\begin{proposition}[Row interpolation]\label{prop:row}
+A sequence at distance \(t\) from a cycle of length \(p\) and
+multiplicity \(r\) requires at most
+\begin{equation}\label{eq:interp}
+                 t+m-1+p(nr-1)
+                 \ \le\ n^2-(n-2)(n-pr)-1
+\end{equation}
+letters to prescribe the outputs on a basis of its flag quotient
+while killing all later rows. The maximum of these bounds over the
+sequences is an upper bound for \(\ell(S)\).
+\end{proposition}
+
+\begin{proof}
+Let the rows of \(Q\) form a basis of \(R_c\). Its period word \(P\)
+satisfies \(QP=GQ\) for an invertible \(r\times r\) matrix \(G\).
+The spaces \(U_j=QS^{pj}\) satisfy \(GU_j\subseteq U_{j+1}\).
+Equality persists under right multiplication by \(S^p\). Since
+the eventual dimension is \(nr\) and the initial dimension is one,
+\(QS^{p(nr-1)}\) is the full space of \(r\times n\) matrices.
+The same holds at every longer length.
+
+The first \(t\) steps inject the given flag quotient into a cycle
+quotient. The next \(m-1\) steps put a lifted basis into independent
+rows of one \(R_c\), while the entire prefix kills \(H_s^+\).
+The corresponding full-row-rank combinations of \(Q\) therefore
+allow arbitrary outputs with the indicated suffix. Use a common
+total length and correct the rows from latest sequence to earliest.
+There are at most \(n-pr\) off-cycle states, so \(t\le n-pr\)
+and \(m\le p+n-pr\). These give \eqref{eq:interp}.
+\end{proof}
+
+\begin{proposition}\label{cor:fullcycle}
+The space \(S\) contains an invertible matrix and for every invertible
+\(A\in S\) all members of \(SA^{-1}\) are diagonalizable.
+For an ordered basis with singular first letter \(C\) and invertible
+second letter \(D\), there are only two possibilities.
+\begin{enumerate}
+\item A single cycle accounts for all row dimensions.
+\item There is one cycle of length \(p\ge2\) with common multiplicity
+\(r\ge2\), \(pr=n-1\), and one further sequence of multiplicity one.
+The period is \(D^{p-1}C\), and the additional sequence starts with
+\(D\) followed by infinite repetitions of that period.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+For any basis order a cycle with total multiplicity at most \(n-2\)
+would require at most \(L\) letters in \eqref{eq:interp}.
+Thus some cycle has total multiplicity at least \(n-1\). If this
+is \(n-1\), there is just one additional sequence, at distance one,
+or an isolated fixed point. In the latter case all the distances
+are zero and the first bound in \eqref{eq:interp} is at most \(L\),
+a contradiction.
+
+If all matrices are singular, put a matrix \(C\) of maximum rank
+first. Then
+\[
+                      (\ker_{\rm row} C)S\subseteq V^* C .
+\]
+Indeed in independent row and column bases put \(C=\operatorname{diag}(I_b,0)\).
+The bordered minors of order \(b+1\) of \(C+tD\), for \(D\in S\),
+have zero linear terms, forcing the lower right block of \(D\)
+to vanish. Each phase space, as the image of its predecessor,
+lies in \(V^* C\). Hence \(C\) has rank \(n-1\) and is a single
+nilpotent Jordan block. Its \(n\) possible initial run lengths
+\(0,\ldots,n-1\) give \(n\) sequences, each of multiplicity one.
+The row beginning with \(C^{n-1}\) is outside the cycle since all
+cycle rows are in \(V^* C\). That prefix already maps it onto the
+left kernel, a phase line, and kills every later row. Thus the
+additional row requires at most \(n-1+(n-1)^2=L\) letters. The
+cycle rows satisfy the same bound by \eqref{eq:interp}, a
+contradiction.
+
+Now put \(C,D\) first as in the statement. Let \(R\) be the sum
+of the phase spaces. Suppose \(pr=n-1\), and denote the extra
+sequence by \(s\) and its successor by \(c\). We explain when one
+letter can be saved in the interpolation of \(s\). After the first
+letter the chosen row has sequence \(c\). If it lies in \(R\),
+another \(p-1\) letters suffice to place it in one phase space,
+since the \(p\) rotations are distinguished at that length.
+To kill all later rows we may have to retain the entire prefix
+of length \(p=m-1\), which is exactly the available length.
+The same argument works if \(s<c\), since \(H_c\subset R\) then,
+or if the length-\((p-1)\) prefix of \(c\) differs from that of
+\(s>c\). In the last case any component of sequence \(s\) is
+killed by the prefix of \(c\). In each case the cost is at most
+\(p+p(nr-1)=L\), again a contradiction.
+
+We must therefore have \(s>c\), with the same first \(p-1\)
+letters. Since \(s\) is one letter followed by \(c\), that letter
+must be \(D\) and \(c\) starts with \(D^{p-1}\). A constant
+\(C\)-cycle is impossible by nilpotence, and a constant \(D\)-cycle
+could only have an earlier extra sequence. Thus \(p\ge2\) and the
+remaining letter of the period is \(C\). The extra sequence is
+last. If \(z\) is its row, then \(zD\notin R\) by the same saving
+argument. The rank of \(C\) is \(r\), from the unique phase starting
+with \(C\), so \(r\ge2\).
+
+For either configuration we have
+\[
+                    V^* C\oplus(\ker_{\rm row} C)D=V^* .
+\]
+In a full cycle this follows by partitioning the successor spaces
+according to the letter used. With an extra sequence these spaces
+span \(R\), and \(zD\) supplies the missing direction. Multiplying
+by \(D^{-1}\) gives complementary row image and left kernel for
+\(CD^{-1}\). Take \(D=A\), \(C=B-\lambda A\) for each eigenvalue
+of \(BA^{-1}\), omitting a zero \(C\). This proves diagonalizability.
+\end{proof}
+
+\section{Conjugation in positive characteristic}\label{sec:inv}
+
+The next argument handles the invariant layers in the commutator
+count. We give a version of \cite[Lemma 3]{Yu} that applies also to
+characteristic two and when the characteristic divides a matrix size.
+
+\begin{lemma}\label{lem:lie}
+For \(d\ge3\), the Lie algebra \(\s_d(K)\) is perfect and every proper
+Lie ideal is contained in the scalar matrices.
+\end{lemma}
+
+\begin{proof}
+The off-diagonal matrix units and the differences of diagonal units
+are brackets of traceless matrix units, proving perfectness.
+If an ideal contains a nonscalar matrix, a change of basis gives
+a matrix \(X\) in the conjugated ideal with two unequal diagonal
+entries, say \(x_{ii}\ne x_{jj}\). To see this when the diagonal is
+constant, conjugate by a transvection using a nonzero off-diagonal
+entry. Two diagonal entries change and a third stays fixed.
+
+The bracket \([X,E_{ij}]\) is supported on row \(i\) and column \(j\)
+and has a nonzero \(ij\) entry. For a general traceless diagonal
+matrix \(H=\operatorname{diag}(h_1,\dots,h_d)\), the eigenvalue
+\(h_i-h_j\) of \([H,-]\) differs from those of all the other positions
+in this support. Indeed one only needs the entries of \(H\) pairwise
+distinct, which is possible for \(d\ge3\) over \(K\).
+Polynomial projection in \([H,-]\) gives \(E_{ij}\) in the ideal.
+Bracketing through a third index gives all other off-diagonal
+units and then the diagonal differences.
+\end{proof}
+
+\begin{lemma}[Conjugating a block algebra]\label{lem:idemp}
+Let \(P_1,P_2,P_3\) be nonzero pairwise orthogonal idempotents
+summing to \(I\), and suppose a Lie subalgebra \(\g\subseteq M\)
+contains them and the blocks \(P_i\g P_j\) for \(i\ne j\).
+Let \(\cA\) be the unital algebra generated by these idempotents
+and off-diagonal blocks. Then \([\g,\cA]\subseteq\cA\).
+If \(g(t)\) is an invertible rational matrix regular at zero,
+with \(g(0)=I\), and normalizes \(\g\) for general \(t\), it also
+normalizes \(\cA\) wherever \(g(t)\) is defined and invertible.
+\end{lemma}
+
+\begin{proof}
+The off-diagonal part of \(\g\) lies in \(\cA\). Its block diagonal
+part commutes with each \(P_i\) and preserves each generating
+off-diagonal space by commutation. The derivation rule proves
+the first assertion.
+
+Write \(Q(t)=g(t)P_i g(t)^{-1}\) in the original blocks.
+Its off-diagonal blocks belong to \(\cA\) coefficientwise, since
+\(Q(t)\) lies in \(\g\) over \(K(t)\). For a diagonal block
+\(D=Q_{jj}\) we have
+\begin{equation}\label{eq:idem}
+                 D^2-D=-\sum_{k\ne j}Q_{jk}Q_{kj}.
+\end{equation}
+In its power series at zero the constant coefficient is
+\(\epsilon P_j\) with \(\epsilon\in\{0,1\}\). At order \(a>0\)
+the unknown coefficient \(D_a\) enters the left side with multiplier
+\(2\epsilon-1\). This is a unit in every characteristic. Induction
+using \eqref{eq:idem} puts every coefficient in \(\cA\). The
+rational matrix \(Q(t)\) itself therefore lies in \(\cA\) over
+\(K(t)\), by testing against linear functionals vanishing on \(\cA\).
+
+For \(Z=P_i Z P_j\in\g\), \(i\ne j\), use \(Z=[P_i,Z]\).
+Its conjugate is the bracket of \(Q(t)\) with an element of
+\(\g\), and hence lies in \(\cA\). This proves the inclusion for all
+generators, and specialization and dimension give equality.
+\end{proof}
+
+\begin{proposition}\label{prop:invariant}
+Under the standing assumptions of Section~\ref{sec:rows},
+if \(C=S^j\) is proper for \(j\ge1\)
+and invariant under conjugation by all invertible members of \(S\),
+then \(C=\s_n(K)\).
+\end{proposition}
+
+\begin{proof}
+Fix an invertible \(A\in S\), put \(W=SA^{-1}\), and let
+\(T=\Ad_A\) on \(M\). The normalized spaces are
+\begin{equation}\label{eq:norm}
+     U_k=S^k A^{-k}=W\,T(W)\cdots T^{k-1}(W).
+\end{equation}
+Since \(I\in W\), they increase to \(M\). They increase strictly
+until then, as \(U_{k+1}=W T(U_k)\).
+
+\smallskip
+\noindent\textit{The infinitesimal normalizer.}
+Put \(\g=\{Z\in M:[Z,C]\subseteq C\}\). This is a Lie algebra
+stable under \(T\). For \(X\in W\), the invertible matrices \(I+tX\)
+normalize \(C\), being quotients of invertible members of \(S\).
+They also normalize \(\g\). Differentiating their action on \(C\)
+at a general \(t\) gives \(X(I+tX)^{-1}\in\g\). Expanding this
+rational function at zero gives \(K[X]\subseteq\g\), including
+the scalar matrices. The matrices \(T^iW\), \(i\ge0\), generate
+\(M\) by \eqref{eq:norm}. Thus \(\g\) acts irreducibly.
+
+Suppose every \(X\in W\) has at most two eigenvalues. All are
+diagonalizable by Proposition~\ref{cor:fullcycle}. The operator
+\(L_X=[X,-]\) then satisfies \(L_X^3=b(X)L_X\), where
+\(b(X)\) is the square of the difference of the two eigenvalues
+for nonscalar \(X\). On a two-dimensional complement to the scalars
+in any three-dimensional subspace of \(W\) containing \(I\), this
+would be a homogeneous quadratic polynomial without a nonzero zero.
+Indeed the entries of \(L_X\) are linear forms spanning the two
+coordinates, so their greatest common divisor is one. Taking the
+quotient of corresponding entries shows that \(b\) is rational
+and that its denominator divides every entry of \(L_X\). This is
+impossible over \(K\). Hence \(\dim W\le2\), and \(W\) is an algebra
+by the degree of the minimal polynomial. Now \(WU_j=U_j\), and
+\(T(U_j)=U_j\) by the hypothesis on \(C\). Thus every \(T^iW\)
+preserves \(U_j\) by left multiplication, forcing \(U_j=M\).
+We conclude that some \(X\in W\) has at least three eigenvalues.
+
+\smallskip
+\noindent\textit{The block algebra.}
+Group the eigenspaces of this \(X\) into three nonempty parts with
+projections \(P_1,P_2,P_3\in K[X]\). Each \(P_i\g P_j\),
+\(i\ne j\), is contained in \(\g\). In fact conjugation by \(I+tX\)
+acts on the block between individual eigenvalues \(a,b\) with
+multiplier \((1+ta)/(1+tb)\). For \(a\ne b\) these rational
+functions distinguish the ordered pairs, including in characteristic
+two. Project onto the individual blocks using a general value of
+\(t\), then sum.
+
+Use \(\cA\) from Lemma~\ref{lem:idemp}. The group generated by
+\[
+                    I+tT^i Y,\qquad i\ge0,\quad Y\in W
+\]
+at invertible parameters normalizes \(\cA\) by that lemma, and acts
+irreducibly by \eqref{eq:norm}. It follows that
+\(\cA=M_d(K)\otimes I_e\) in some bases, \(de=n\). Here are the
+details. The translates of a simple \(\cA\)-submodule are again
+simple and span \(V\). Select a direct sum from them, adding a
+translate if it is not already contained in the sum. The isotypic
+components are permuted by the group. Each parameter family fixes
+each component, since the condition of mapping it onto any particular
+component is closed and a nonempty open subset of the affine line
+is irreducible. Hence there is just one type. On a simple module the
+image is its full endomorphism algebra. Indeed for independent
+\(u_1,\ldots,u_b\), the tuples \((au_1,\ldots,au_b)\) with \(a\in\cA\)
+fill the product, by induction on \(b\). Otherwise the last entry
+would be a module map of the earlier entries, a scalar combination
+by Schur's lemma, contradicting independence at \(a=I\).
+
+Write \(H_{ij}=P_i\g P_j\) for \(i\ne j\).
+Products \(H_{ij}H_{jk}\) lie in \(H_{ik}\) for three distinct
+indices, by taking brackets. We record why
+\begin{equation}\label{eq:block}
+                       P_i\cA P_j=H_{ij}\quad(i\ne j).
+\end{equation}
+Consider the block space whose off-diagonal blocks are
+\(H_{ik}H_{kj}\) for the third index \(k\), and whose diagonal blocks
+are sums of products around triangles through the three indices.
+It is a two-sided ideal of \(\cA\). To multiply on the right by
+one more edge, a path \(i,k,j\) either closes to a triangle or
+becomes \(i,k,j,k\), which compresses to \(i,j,k\).
+A triangle \(i,j,k,i\) extended to \(j\) compresses to \(i,k,j\)
+and extended to \(k\) compresses to \(i,j,k\), using the same
+three-index rule twice. Reversing these index checks treats left
+multiplication. The ideal is nonzero since otherwise every product
+visiting all three indices would vanish, contrary to
+\(P_1\cA P_2\cA P_3\ne0\) in a full matrix algebra. Simplicity now
+gives \eqref{eq:block}. In particular
+\[
+                    \mathfrak a=[\cA,\cA]=\s_d(K)\otimes I_e
+                    \ \subseteq\ \g
+\]
+by taking brackets of the cross-block matrix units. Here and below
+brackets of spaces denote linear spans.
+
+\smallskip
+\noindent\textit{The position of the generators.}
+From \([\g,\cA]\subseteq\cA\) it follows that
+\(\g\subseteq\cA+I_d\otimes M_e(K)\). Expand in a basis of \(M_e(K)\)
+beginning with \(I_e\). Each coefficient on the other basis vectors
+commutes with \(M_d(K)\). In particular \(X\in\cA\), since all
+its spectral projections are supported on individual blocks,
+belong to \(\g\), and therefore have zero coefficients on these other
+basis vectors.
+
+For each \(Y\in W\), the powers \((X+tY)^b\) lie in \(\g\).
+Take \(b=2\) outside characteristic two and \(b=3\) in characteristic
+two. Write \(X=X_0\otimes I_e\), \(Y=Y_0\otimes I_e+I_d\otimes Z\).
+Modulo \(\cA\) the linear term in \(t\) is
+\[
+                          bX_0^{b-1}\otimes Z.
+\]
+Since \(b\ne0\) in \(K\) and \(X_0^{b-1}\) is nonscalar, the
+description of \(\g\) forces \(Z\) to be scalar. Thus \(W\subseteq\cA\).
+
+\smallskip
+\noindent\textit{The tensor factors.}
+The algebra \(\mathfrak a\) is a Lie ideal of \(\g\).
+Here \(d\ge3\), and Lemma~\ref{lem:lie} applies even when the
+characteristic divides \(d\). Two distinct translates \(T^i\mathfrak a\)
+and \(T^j\mathfrak a\) have central intersection, so their bracket is
+central in both. They commute by perfectness and the Jacobi identity.
+Since \(\mathfrak a\) generates \(\cA\) associatively, the distinct
+translates of \(\cA\) commute pairwise. Multiplication embeds their
+tensor product in \(M\) for any finite subfamily, by simplicity of a
+tensor product of full matrix algebras. Hence the orbit is finite,
+of period \(s\), and its tensor product is \(M\) since it contains
+all the \(T^iW\). In particular \(n=d^s\).
+
+If \(s>1\), put \(D_b=W T^s(W)\cdots T^{(b-1)s}(W)\subseteq\cA\).
+Grouping the factors in \(U_{sb}\) gives the tensor product of
+the \(T^iD_b\), \(0\le i<s\). Thus \(D_b\) eventually fills
+\(\cA\), and \(D_{b+1}=W T^s(D_b)\) gives strict growth until then.
+This implies \(\ell(S)\le s(d^2-1)<q\), since \(d^{s-1}\ge s\)
+and \(n-1\ge d\). Consequently \(s=1\), \(\cA=M\), and
+\(\g\) contains \(\s_n(K)\). 
+
+The commutator space \([\s_n(K),C]\) lies in \(C\) and is a Lie
+ideal of \(\s_n(K)\). To see that it is noncentral, take a
+nonscalar matrix of \(C\), which exists since \(\dim C\ge2\).
+Choose a basis with two unequal diagonal entries as in
+Lemma~\ref{lem:lie} and commute with a matrix unit. That lemma now gives \(\s_n(K)\subseteq C\).
+Properness proves the assertion.
+\end{proof}
+
+\section{The commutator count and short products}\label{sec:short}
+
+Choose \(A\in S\) general invertible. In particular, for every
+\(1\le j\le q\) we require that \(AS^j=S^jA\) only if this holds
+for all invertible \(A\in S\). This is permissible since the
+equality is closed on the invertible locus by a matrix rank test.
+Use \(T,U_j\) from \eqref{eq:norm} and put
+\[
+             E=(T-1)M=[A,M],\qquad f_j=\dim(U_j\cap E).
+\]
+The space \(E\) is the trace orthogonal complement of the centralizer
+\(Z(A)\), by cyclicity and dimension. Every centralizer has dimension
+at least \(n\), by taking the polynomials on the individual Jordan
+blocks. Equality holds exactly when there is one block per eigenvalue,
+since two blocks with the same eigenvalue admit a nonzero intertwiner
+between them. In the equality case \(Z(A)=K[A]\) by the Chinese
+remainder theorem.
+
+\begin{lemma}\label{lem:terminal}
+For a general invertible \(A\in S\) one has
+\[
+  Z(A)=K[A],\qquad \dim Z(A)=n,\qquad f_1\le1,\qquad
+  \dim(T-1)U_j\le j\quad(1\le j\le n-1).
+\]
+\end{lemma}
+
+\begin{proof}
+Both \(U_j\) and \(T U_j\) are contained in \(U_{j+1}\).
+If \(T U_j\ne U_j\), some \(TY-Y\) with \(Y\in U_j\)
+lies outside \(U_j\), giving \(f_{j+1}\ge f_j+1\).
+There is no invariant layer at \(1\le j<L\). Indeed generality
+and Proposition~\ref{prop:invariant} would give \(S^j=\s_n(K)\)
+and then \(S^{j+1}=M\) by strict growth. Hence
+\[
+                  L-1\le f_L\le \dim E\le L.
+\]
+The difference \(\dim Z(A)-n\) is even, because in Jordan form
+the intertwiners between distinct blocks for the same eigenvalue
+occur in opposite pairs of equal dimension. Thus \(\dim E=L\)
+and \(f_1\le1\).
+
+Fix \(1\le j\le n-1\). If \(f_{j+1}\le j\) the inclusion
+\((T-1)U_j\subseteq U_{j+1}\cap E\) suffices. Otherwise
+\(f_{L-j}\ge L-j\) since \(L-j\ge j+1\), and \(f_L=L\).
+In this case \(E\subseteq U_L\), so \(T U_L=U_L\) and
+\(S^L=\s_n(K)\) by Proposition~\ref{prop:invariant}.
+The trace of \(S^{L-j}S^j\) vanishes. Consequently
+\(A^{L-j} U_j A^j\) annihilates \(U_{L-j}\cap E\) under the
+trace pairing. Since \(E^\perp=Z(A)\), the dimension of this
+space modulo \(Z(A)\) is at most \(L-f_{L-j}\le j\). Left and
+right multiplication by powers of \(A\) preserve \(Z(A)\).
+This proves the asserted bound for \((T-1)U_j\).
+\end{proof}
+
+\begin{proposition}\label{prop:short}
+For \(0\le j\le n-2\) one has \(\dim S^j=j+1\).
+In particular \(S\) is a pencil.
+\end{proposition}
+
+\begin{proof}
+Let \(Av=\lambda v\) with \(v\ne0\). As in
+\cite[Section 5.2]{Yu}, the spaces \(U_j v=S^j v\) are nested
+and equality persists by multiplication by \(S\). Their dimensions
+are at least \(\min(j+1,n)\). On the other hand every element of
+\(Z(A)\) preserves \(Kv\), since the eigenspace is a line.
+Thus evaluation on \(v\) gives a surjection
+\[
+       U_j/(U_j\cap Z(A))\ \longrightarrow\ U_j v/Kv .
+\]
+For \(j\le n-1\) the target has dimension at least \(j\), while
+the source has dimension at most \(j\) by Lemma~\ref{lem:terminal}.
+Hence this is an isomorphism.
+
+Take \(R\in U_j\cap Z(A)\) for \(j\le n-2\), and write \(Rv=cv\).
+For each \(X\in W=SA^{-1}\), the product \(X(R-cI)\) belongs
+to \(U_{j+1}=W T(U_j)\) and kills \(v\). By the isomorphism at
+\(j+1\), it commutes with \(A\). Thus \([A,X](R-cI)=0\) for all
+\(X\in W\). If \(R-cI\ne0\), its image contains an eigenvector
+of \(A\), and every \(X\in W\) takes that vector into the same
+eigenline. This makes the line invariant under \(S\), a contradiction.
+Hence \(U_j\cap Z(A)=K I\), proving the proposition.
+\end{proof}
+
+\begin{lemma}\label{lem:single}
+For general invertible \(A\) and any independent \(B\in S\), put
+\(X=BA^{-1}\). For \(1\le j\le n-1\) the matrices
+\(I,X,TX,\ldots,T^{j-1}X\) are independent.
+For \(j\le n-2\) they form a basis of \(U_j\).
+\end{lemma}
+
+\begin{proof}
+All belong to \(U_j\) by \eqref{eq:norm}. At a first dependence,
+say at \(j\), we would have \(T^{j-1} X\in U_{j-1}\) and hence
+\(T U_{j-1}=U_{j-1}\) by the preceding basis and
+Proposition~\ref{prop:short}. This is impossible by the proof
+of Lemma~\ref{lem:terminal}. At \(j=1\) independence is immediate,
+and the basis assertion follows by dimension.
+\end{proof}
+
+\begin{proposition}\label{prop:cycle}
+Every basis with singular first member \(C\) and invertible second
+member \(D\) gives a single cycle of full total multiplicity.
+\end{proposition}
+
+\begin{proof}
+Suppose the second alternative of Proposition~\ref{cor:fullcycle}
+occurs. Put \(Q=V^* C\), the phase space of the rotation
+\(D^{p-1}C\). In particular
+\[
+       CD^i C=0\ (0\le i<p-1),\qquad
+       \rank(C D^{p-1} C)=r,\qquad
+       R=\bigoplus_{i=0}^{p-1} Q D^i,\quad \dim R=n-1.
+\]
+These conditions and the row sequences are unchanged on replacing
+\(D\) by \(D+tC\) at invertible parameters. Indeed on a row where
+\(C\) fails, the second letter acts in precisely the same way.
+We may take \(D\) general since the generality conditions on an
+invertible generator are invariant under scaling. As
+\(p+1\le n-2\) by \(r\ge2\), Lemma~\ref{lem:single} gives
+\begin{equation}\label{eq:tail}
+     C D^{p-1} C=\alpha D^{p+1}+
+                         \sum_{i=0}^p\beta_i D^i C D^{p-i}.
+\end{equation}
+
+The scalar \(\alpha\) is nonzero. Otherwise project the rows
+modulo \(R\). Only the term with \(i=0\) can contribute, and
+\(Q D^p\not\subseteq R\) by irreducibility under \(C,D\).
+Thus \(\beta_0=0\). The direct sum for \(R\) forces the remaining
+coefficients to vanish except \(\beta_p\). It would follow that
+\(D^p\im C=\im C\), making
+\(\sum_{i=0}^{p-1}D^i\im C\) invariant under \(C,D\), with
+dimension at most \(pr=n-1\).
+
+\smallskip
+\noindent\textit{A nilpotent second generator.}
+We retain both end terms that survive multiplication of
+\eqref{eq:tail} by \(C\). More conveniently put
+\(X_i=D^i C D^{-1-i}\). Then
+\[
+ X_i X_{i+j}=0\quad(1\le j<p),\qquad
+ X_i X_{i+p}=Y_i:=\alpha I+\sum_{j=0}^p \beta_j X_{i+j}.
+\]
+Expand \(X_0 X_1 X_{p+1}=X_0 X_p X_{p+1}=0\) to get
+\[
+ \begin{aligned}
+   0&=\alpha X_0+\beta_{p-1}Y_0+\beta_p X_0 X_{p+1},\\
+   0&=\alpha X_{p+1}+\beta_1 Y_1+\beta_0 X_0 X_{p+1}.
+ \end{aligned}
+\]
+The matrices \(I,X_0,\ldots,X_{p+1}\) are independent by
+Lemma~\ref{lem:single} since \(p+2\le n-1\).
+As \(\alpha\ne0\), comparison of the constant and end coefficients
+first gives \(\beta_0\beta_p\ne0\). On eliminating the common
+product, the constant term gives
+\(t:=\beta_0\beta_{p-1}=\beta_p\beta_1\).
+The coefficient at \(X_0\) gives \(t=-\alpha\), and the interior
+coefficients give \(t(\beta_i-\beta_{i-1})=0\), \(1\le i\le p\).
+All \(\beta_i\) are therefore equal to some \(b\ne0\) and
+\(\alpha=-b^2\). The gap conditions and \eqref{eq:tail} now give
+\[
+      N:=D-b^{-1}C,\qquad
+      N^{p+1}=D^{p+1}-b^{-1}\sum_{i=0}^{p}D^i C D^{p-i}
+                                  +b^{-2}C D^{p-1} C=0 .
+\]
+The sequences are unchanged, even though \(N\) is singular.
+
+\smallskip
+\noindent\textit{The two return matrices.}
+Factor \(C=FG\) with \(F\) of full column rank \(r\) and
+\(G\) of full row rank \(r\). Define
+\[
+       P=G N^{p-1}F,\qquad H=G N^p F,\qquad A_0=P^{-1}H .
+\]
+Here \(G N^i F=0\) for \(i<p-1\) and \(P\) is invertible, by
+the same identities with \(D\) in place of \(N\). Also
+\(G N^i=G D^i\) for \(i<p\), and \(G N^p=G D^p-b^{-1}P G\).
+In particular some row of \(G N^p\) lies outside \(R\).
+The matrices \(P,H\) have no common nonzero proper invariant
+subspace. Such a subspace \(W_0\) would give the nonzero
+\(N,C\)-invariant space \(\sum_{i=0}^p N^i F W_0\), proper
+since its image under \(G\) is contained in \(W_0\).
+In particular \(H\ne0\), as \(r\ge2\).
+
+The block matrix \((G N^{i+j} F)_{0\le i,j\le p}\) has rank \(n\).
+Indeed the columns of the \(N^iF\) span and the rows of the
+\(G N^j\) span by irreducibility. Its kernel on block columns
+\((x_0,\ldots,x_p)\) is determined by
+\(x_{i-1}=-A_0 x_i\) for \(1\le i\le p\), and \(A_0 x_0=0\).
+Thus
+\[
+                 \rank A_0^{p+1}=n-pr=1 .
+\]
+
+We next use the sharpness of row interpolation. It requires
+\[
+                 \dim G S^{kp}=k+1\qquad(0\le k\le nr-1).
+\]
+Indeed \(G N^{p-1}C=PG\), so these dimensions strictly increase
+until they reach \(nr\), by Proposition~\ref{prop:row}.
+If they reached \(nr\) at \(k=nr-2\) or earlier, the additional
+row would have arbitrary output at length \(L\), since its prefix
+\(D^p C\) puts it in \(Q\), with at least \(p(nr-2)\) letters
+left. This row is last. Each cycle phase can already be prescribed
+while killing all later rows at length \(L\), by the first bound
+in \eqref{eq:interp} with \(t=0\) and \(m=p+1\).
+This would contradict properness of \(S^L\).
+
+\smallskip
+\noindent\textit{The orbit of the longer return.}
+Let \(d\) be the first positive integer with \(A_0P^d A_0\ne0\).
+It exists and is at most \(r\), since \(I\) lies in the span
+of \(P,\ldots,P^r\) by Cayley--Hamilton and \(A_0^2\ne0\). Put \(k=d+2\), so \(k\le nr-1\). The space \(G S^{kp}\) contains
+\[
+ \begin{gathered}
+ P^kG,\qquad P^{k-1} G N^p,\\
+ P^{k-2-i} H P^i G N^{p-1}\quad(0\le i\le d),\\
+ H P^{d-1} H G N^{p-2}.
+ \end{gathered}
+\]
+These products result from returns of lengths \(p,p+1\) followed
+by the indicated powers of \(N\). The last matrix is nonzero
+because \(HP^{d-1}H=P A_0P^d A_0\ne0\). Only the second matrix
+has rows outside \(R\). Inside \(R\) the powers \(G N^j\),
+\(0\le j<p\), give independent blocks of rows, each of rank \(r\).
+For \(p=2\) the first and last matrices are still independent.
+The first coefficient on \(G\) is invertible, whereas the last is
+nonzero and singular because \(\rank A_0^{p+1}=1<r\) forces
+\(H\) singular.
+Consequently the middle family is dependent by the dimension
+\(k+1\). Removing the common factors gives dependence of
+\[
+        A_i=P^{-i}A_0P^i,\qquad 0\le i\le d .
+\]
+Thus all \(A_i\), even for arbitrary integer \(i\), are in the span
+of \(A_0,\ldots,A_{d-1}\), since conjugation is invertible.
+By the definition of \(d\) we get \(A_i A_0\in K A_0^2\)
+for every \(i\). Hence
+\(A_0\ker A_0^2\subseteq\bigcap_i\ker(A_0P^i)=0\),
+as the intersection is \(P\)-invariant, killed by \(H\) and proper.
+Therefore \(\ker A_0^2=\ker A_0\), and
+\(\rank A_0=\rank A_0^{p+1}=1\).
+
+Write \(A_d=\sum_{i<d}c_i A_i\), summing over nonnegative indices.
+For \(0<j<d\), multiplying on both sides by \(A_j\) gives
+\(0=c_j A_j^3\), since \(A_iA_l=0\) for \(0<i-l<d\).
+Thus \(A_d=c_0 A_0\) with \(c_0\ne0\).
+The first \(d\) matrices now have pairwise zero products in
+both orders by periodicity up to scalar. Their images are
+independent lines, since each acts invertibly on its own image
+and annihilates the others. Their sum is \(P,H\)-invariant,
+so \(d=r\). The matrix \(P\) cycles these lines, whence
+\(P^r=\lambda I\) with \(\lambda\ne0\).
+
+\smallskip
+\noindent\textit{Interpolation of the last row.}
+Let \(z\) be a nonzero row of the last sequence.
+We have \(0\ne zD^p C=zN^p C=vG\), with \(v=zN^p F\).
+The map \(G\) is injective on \(\ker N\), since a nonzero vector
+in its kernel there would be killed by \(N,C\). Thus \(N^p F\)
+and \(G N^p F=H\) have the same row space. Consequently \(v\)
+spans the row space of \(A_0=P^{-1}H\), and
+\(v A_0=\mu v\) for some \(\mu\ne0\) since \(A_0^2\ne0\).
+The two words
+\[
+          (N^{p-1}C)^r,\qquad (N^{p-1}C)^{r-1}N^p C
+\]
+take \(vG\) to \(\lambda vG\) and \(\lambda\mu vG\), respectively,
+at lengths \(n-1,n\). Every integer at least \((n-1)(n-2)\)
+is a sum of these lengths, by taking residues modulo \(n-1\).
+Since \(L-(p+1)-(n-1)\ge(n-1)(n-2)\), the space \(zS^L\)
+contains \(vG S^i\) for \(0\le i\le n-1\), hence is full by
+irreducibility. Together with interpolation on the cycle rows
+this gives \(S^L=M\), a contradiction.
+\end{proof}
+
+\section{Balanced periods and the determinant}\label{sec:balance}
+
+The next argument converts the dimension bound into a polynomial identity.
+Consider a primitive pencil \(S\) over an algebraically closed field,
+and suppose every
+ordered basis with singular first member gives a cycle accounting for all row
+dimensions. For a singular first letter \(C\), let \(D\) be the
+second letter. Denote by \(p\) the cycle length and by \(r=n/p\)
+the multiplicity. The \(p\) rotations of the period are distinct,
+since the states are distinct sequences. If the period contains
+\(b\) occurrences of \(D\), then
+\begin{equation}\label{eq:slope}
+                      \frac bp=\frac{\operatorname{corank} C}{n}.
+\end{equation}
+Indeed \(C\) kills the \(D\)-phases and takes the other phases
+isomorphically onto distinct successors. In particular \(p\ge2\).
+
+\begin{lemma}\label{lem:binary}
+Suppose \(\dim S^{p-2}\le p-1\). In each cyclic window of length
+\(l\) the number of letters \(D\) is either \(\lfloor lb/p\rfloor\)
+or \(\lceil lb/p\rceil\). Every nonzero matrix word of length \(l\)
+in \(C,D\) has at least \(\lfloor lb/p\rfloor\) letters \(D\).
+\end{lemma}
+
+\begin{proof}
+Distinct prefixes of a given length from the phases are linearly
+independent as evaluated matrices. In a proposed relation multiply
+on the left by a row whose prefix is the last word with nonzero
+coefficient. That row kills all earlier words. Thus two rotations
+agree in their first \(p-2\) letters. They are distinct and have
+the same letter counts, so their remaining letters are \(CD\)
+and \(DC\) in some order.
+
+Let \(x_i\) indicate the letter \(D\) at position \(i\) in the period,
+with indices modulo \(p\), and let \(d\) be the shift between these
+rotations. The differences \(x_{i+d}-x_i\) are zero except for a
+\(1\) and a \(-1\) in adjacent positions. These are integer counts,
+in any characteristic. Since the differences sum to zero on each
+orbit of translation by \(d\), those adjacent positions must be in
+the same orbit. Hence \(\gcd(d,p)=1\). For
+\(N_i=\sum_{j=0}^{l-1} x_{i+j}\), the differences \(N_{i+d}-N_i\)
+are all zero or consist of a single rise and a single fall of one,
+with the other differences zero. This follows by summing the two
+adjacent opposite differences over the window. Traversing the
+period in steps of \(d\) proves that the counts differ by at most
+one. Their mean is \(lb/p\).
+
+For the second assertion, start a nonzero word on a row from one
+phase where the product is nonzero. Such a row exists since the phase
+spaces span \(V^*\). The row follows the period until
+the first deviation. There the word must choose \(D\) in place of
+\(C\), since \(C\) kills a phase starting with \(D\). The segment
+through this deviation, of length \(a\), contains at least
+\(\lfloor ab/p\rfloor+1\) letters \(D\). Decompose the resulting
+row into its phase components and continue with any one on which
+the remaining product is nonzero. Every completed segment thus
+contains strictly more than its proportional count of \(D\)'s.
+A final segment without a deviation loses less than one to rounding.
+This proves the stated bound, including when the final segment is
+empty.
+\end{proof}
+
+\begin{theorem}[Determinant rigidity]\label{thm:rigid}
+Let \(S\) be a primitive pencil containing an invertible matrix
+over an algebraically closed field. Suppose every ordered basis
+with singular first member gives a single row cycle of full total
+multiplicity and
+\[
+                       \dim S^j\le j+1\qquad (0\le j\le n-2).
+\]
+Then every \(X\in S\) satisfies
+\[
+                         X^n=(-1)^{n+1}\det(X)\, I
+\]
+provided a general member has centralizer of dimension \(n\).
+Without this last hypothesis the same identity holds with a fixed
+nonzero scalar in place of \((-1)^{n+1}\).
+\end{theorem}
+
+\begin{proof}
+Write the pencil as \(C_0+tD_0\) with \(D_0\) invertible.
+At a zero \(t_0\) of the determinant put \(C=C_0+t_0D_0\),
+\(D=D_0\), and \(a=\operatorname{corank} C\).
+The complementary row image and kernel argument in
+Proposition~\ref{cor:fullcycle} shows that \(CD^{-1}\) has semisimple
+zero eigenvalue. Thus \(t_0\) has determinant multiplicity \(a\).
+By Lemma~\ref{lem:binary} and \eqref{eq:slope}, every word in
+\((C+uD)^n\) with fewer than \(a\) letters \(D\) vanishes individually.
+Consequently every matrix entry of this power is divisible by \(u^a\).
+
+Summing the multiplicities over the determinant roots accounts
+for all \(n\) degrees. We obtain
+\[
+                    (C_0+tD_0)^n=\det(C_0+tD_0)\,Z
+\]
+with \(Z\) a constant matrix. It commutes with every invertible
+member of the pencil and therefore with \(S\), so \(Z=cI\) for
+a nonzero scalar \(c\). Homogeneity gives the identity on the
+whole pencil. If a general member \(X\) has centralizer of
+dimension \(n\), its minimal polynomial has degree \(n\).
+Its characteristic polynomial must then be \(z^n-c\det X\).
+Comparison of the constant coefficients gives the specified sign.
+\end{proof}
+
+\begin{proposition}\label{prop:rankone}
+Every primitive \(S\) of size \(n\ge3\) with \(\ell(S)\ge q\)
+contains a rank-one matrix over the algebraic closure.
+\end{proposition}
+
+\begin{proof}
+Under the contrary assumption, Propositions~\ref{prop:short} and
+\ref{prop:cycle} and Lemma~\ref{lem:terminal} allow us to apply
+Theorem~\ref{thm:rigid}. Indeed, if both members \(C,D\) of an
+ordered basis are singular, replace \(D\) by an invertible \(D+tC\).
+This leaves every row sequence unchanged, as the second letter
+acts only on rows killed by \(C\). For general \(A\) and independent \(B\)
+we have
+\[
+         A^n=(-1)^{n+1}\det(A)I,\qquad
+         \det(zI-A)=z^n+(-1)^n\det A .
+\]
+Write \(X=BA^{-1}\) and \(b=\tr X\). The linear coefficients in
+the power identity at \(A+tB\), after right multiplication by
+\(A^{-n}\), give
+\begin{equation}\label{eq:orbit}
+                       \sum_{i=0}^{n-1}T^i X=bI .
+\end{equation}
+If \(b\ne0\), the cyclic space \(H=\Span\{T^i X:i\ge0\}\) contains
+\(I\), and \(T^n=1\). Put \(h=\dim H\le n\). As \(I\) is fixed,
+its expression in the basis \(X,\ldots,T^{h-1}X\) has nonzero
+last coefficient. Otherwise applying \(T-1\) would give a
+nontrivial relation among those basis elements. If \(h<n\),
+this gives \(U_{h-1}=H\) by Lemma~\ref{lem:single}, an invariant
+layer, which is impossible. If \(h=n\), the \(n-1\) successive
+differences of these basis vectors belong to \((T-1)U_{n-1}\)
+and are independent. They span it by Lemma~\ref{lem:terminal}.
+All of them lie in \(U_{n-1}\) by \eqref{eq:orbit}, again giving
+an invariant layer.
+
+It remains to treat \(b=0\). In that case the directional derivative
+of \(\det(zI-A)\) along \(B\) vanishes identically. By the determinant
+derivative this means \(\tr(\adj(zI-A)B)=0\) as a polynomial.
+The coefficient matrices of the adjugate span \(K[A]\), as is seen
+by expanding \(\det(zI-A)(zI-A)^{-1}\) at infinity. Hence
+\(B\in E=Z(A)^\perp\) and \(X\in E\), so \(f_1=1\). Strict growth
+gives \(f_L=L\), and as in Lemma~\ref{lem:terminal} this forces
+\(S^L=\s_n(K)\). But \(A^n\) is a nonzero scalar and \(n\mid L\),
+so \(I\in S^L\) and the characteristic divides \(n\).
+Every eigenvalue of \(A\) now has multiplicity divisible by the
+characteristic by its characteristic polynomial. Thus \(I\) is
+orthogonal to \(K[A]=Z(A)\) as well. This gives \(f_1\ge2\),
+the final contradiction.
+\end{proof}
+
+\section{Sharpness and the last missing direction}\label{sec:sharp}
+
+For clarity we include the lower bound of Yu
+\cite{YuL,Yu}. Write \(e_i\) for the standard columns and \(E_{ij}\)
+for the matrix units. For \(n\ge3\) take
+\[
+        A=E_{21}+E_{1n}+E_{2n}+\sum_{i=3}^{n-1}E_{i+1,i},
+        \qquad B=uv,\qquad u=e_3,\quad v=e_2^{\mathsf T}.
+\]
+The columns \(u,Au,\ldots,A^{n-1}u\) are
+\(e_3,\ldots,e_n,e_1+e_2,e_2\), a basis, and \(A^n=0\).
+The values \(vA^j u\) are one at \(j=n-2,n-1\) and zero otherwise.
+Thus the rows \(vA^j\), \(0\le j<n\), are a basis as well, by
+pairing with the columns in reverse order.
+
+For \(k\ge n\) every surviving word contains \(B\).
+Its evaluated value is one of the \(n^2\) basis matrices
+\(A^iuvA^j\) with \(0\le i,j<n\). This matrix occurs precisely when
+\[
+               k-1-i-j\in H=\{a(n-1)+bn:a,b\in\ZZ_{\ge0}\}.
+\]
+Indeed each gap between consecutive copies of \(B\) contributes
+\(n-1\) or \(n\) to the length. The least element of \(H\)
+congruent to \(r\) modulo \(n-1\), \(0\le r\le n-2\), is \(rn\).
+Thus the largest missing integer is \(g=n^2-3n+1\).
+At \(k=q-1\) the minimum of \(k-1-i-j\) is exactly \(g\), attained
+only at \(i=j=n-1\). At \(k=q\) every basis matrix occurs.
+Hence the first full length is \(q\) over every field.
+
+For \(n=2\) take \(A=E_{11}+E_{12}\) and \(B=E_{21}\).
+The second power of their span has basis \(A,AB,BA\), and
+the third contains these and \(BAB=B\). This completes the
+lower bound. In size two a primitive space over the algebraic
+closure has an invertible member. Indeed a space of singular
+two-by-two matrices has a common kernel or a common image line,
+as one sees by taking sums of rank-one matrices. Strict growth
+of \eqref{eq:norm} and \(\dim S\ge2\) then give \(\ell(S)\le3\).
+Size one is immediate.
+
+We give the equality case for \(n=2\). Strict growth forces
+\(\dim S=2\). Over \(K\) choose a rank-one singular member
+\(R=uv\) and an invertible member \(D\). If the determinant
+has just one projective zero, then \(vD^{-1}u=0\), by
+\(\det(D+tR)=\det(D)(1+t vD^{-1}u)\). The basis \(u,D^{-1}u\)
+is independent by irreducibility. In this basis \(R\) is a
+nonzero multiple of \(E_{11}\) and \(D\) has columns
+\((a,b)^{\mathsf T},(1,0)^{\mathsf T}\) with \(b\ne0\).
+The generators \(E_{11},D-a E_{11}\) have four independent
+length-two products, excluding equality.
+
+Thus there are two different rank-one directions \(u_i v_i\).
+Their column factors and row factors each form a basis since
+\(S\) contains an invertible matrix. Both cross pairings are
+nonzero by irreducibility. If both diagonal pairings were
+nonzero, \(S^2\) would be full. If both vanished, all surviving
+words would alternate and primitivity would fail. Thus just one
+direction is nilpotent. It is defined over \(F\) as the kernel of
+trace on \(S\), and the second is defined over \(F\) by factoring
+the determinant. Write the first as \(C\) and the second as \(uv\).
+In the basis \(u,Cu\), both \(vu\) and \(vCu\) are nonzero.
+Rescaling \(C\) and \(v\) gives \(S_{\rm I}\) in size two.
+
+
+
+\section{Returns to a line}\label{sec:return}
+
+It remains to classify the spaces with \(\ell(S)\ge q\) for
+\(n\ge3\). By Proposition~\ref{prop:rankone} we may assume over
+\(K\) that \(S\) contains a rank-one matrix.
+Write \(R=uv\in S\) with \(u,v\) a nonzero column and row.
+Put \(U_j=S^j u,\ F_j=v S^j\), and let
+\[
+                         g=\min\{j\ge1:v S^{j-1}u\ne0\}.
+\]
+We recall the argument of \cite{Short,TS}. The cumulative column
+spaces \(\sum_{j=0}^i U_j\) grow strictly until full, by
+irreducibility, and likewise for the row spaces. In particular
+\(g\le n\). Since \(u\in U_g\) and \(v\in F_g\), the inclusions
+\(U_j\subseteq U_{j+g}\), \(F_j\subseteq F_{j+g}\) are strict until
+fullness, as equality persists by multiplication by \(S^g\).
+If one of \(U_m,F_m\) is full then \(\ell(S)\le m+n\).
+For example, when \(U_m=V\) we have \(U_i=V\) for all \(i\ge m\)
+and \(S^{m+n}\) contains \(U_{m+n-1-j}F_j\) for \(0\le j<n\).
+In particular
+\begin{equation}\label{eq:return}
+             q\le g(n-1)+n,\qquad g\in\{n-1,n\}.
+\end{equation}
+
+In either case the cumulative spaces through index \(n-2\) are
+hyperplanes. For \(g=n\) they lie in the kernels of \(v\) and \(u\),
+respectively. For \(g=n-1\) we have \(U_{g^2}=V,\ F_{g^2}=V^*\).
+Since \(L-1-i\ge g^2\) for \(i\le n-2\), a full cumulative space
+would give \(S^L=M\). Thus on both sides the cumulative dimensions
+are \(1,2,\ldots,n\).
+
+Choose a general \(A\in S\). The columns \(A^i u\) and rows
+\(v A^i\), \(0\le i<n\), are bases. Indeed \(S\) induces a nonzero
+space of maps between each two successive one-dimensional flag
+quotients, so finitely many proper linear subspaces are to be
+avoided. Rescale \(v\) so that \(v A^{g-1}u=1\). For \(g=n-1\)
+this value is nonzero because the cumulative space up to \(g-2\)
+is killed by \(v\) and the one up to \(g-1\) is not.
+The two cyclicity properties persist on replacing \(A\) by \(A+tR\),
+as the powers on \(u\) and \(v\) change by triangular operations.
+
+Write \(P_A(z)=\det(zI-A)\) and \(h(z)=v\adj(zI-A)u\). Then
+\begin{equation}\label{eq:secular}
+     P_{A+tR}=P_A-t h,\qquad
+     \frac{h(z)}{P_A(z)}=\sum_{i\ge0}(vA^i u)z^{-i-1}.
+\end{equation}
+In particular \(h\) is monic of degree \(n-g\). It is coprime
+to \(P_A\). At any eigenvalue \(\lambda\), cyclicity gives
+\(\rank(\lambda I-A)=n-1\). The adjugate is an outer product of
+a right and a left eigenvector up to a nonzero scalar, and neither
+pairing with \(v\) or \(u\) vanishes, by the two cyclicity properties.
+It follows that some \(A+tR\) is invertible. Consequently the
+dimensions of \(U_j,F_j\) are nondecreasing in \(j\).
+
+\section{A return after \texorpdfstring{\(n-1\)}{n-1} letters}\label{sec:shortreturn}
+
+Let \(g=n-1\). Let \(y\) kill the cumulative columns up to \(g-1\),
+and let \(x\) be killed by the cumulative rows up to \(g-1\), both
+nonzero. The same outer products as above show
+\begin{equation}\label{eq:last}
+                     S^L=\{Z:yZx=0\}.
+\end{equation}
+No singular \(A+tR\) can have a nonzero eigenvalue. Otherwise
+Lemma~\ref{lem:core} and uniqueness of the two lines in a rank-one
+functional give \(y(A+tR)=0\), impossible since \(y\) does not
+kill \((A+tR)^g u\).
+
+Up to the first full space the two sequences have dimensions
+\begin{equation}\label{eq:profile}
+        \dim U_j=\dim F_j=1+\lfloor j/g\rfloor
+                       \qquad(0\le j\le g^2).
+\end{equation}
+Indeed neither space is full at \(g^2-1\), by the bound \(m+n\).
+Count strict increases at steps of \(g\) from zero and backwards
+from \(g^2-1\), then use monotonicity between them.
+
+We first exclude \(h(0)=0\). In this case \(h=z\) and \(A\) is
+invertible by coprimality. In the basis \(e_i=A^i u\) normalize
+\(y=e_g^*\). The polynomial \(y\adj(zI-A)u\) is 1, by its expansion
+at infinity. Multiplication by \(A\) on the row side replaces 1
+by \(z\), since \(yu=0\). Hence \(v=yA\) by cyclicity of \(u\).
+For \(1\le j\le g-1\), \eqref{eq:profile} gives
+\[
+                  U_{g+j}=\Span\{A^j u,A^{g+j}u\},
+\]
+since the two columns are independent and \(u\in U_g\).
+If \(y A^{g+j}u=v A^{g+j-1}u\ne0\), then \(R A^{g+j-1}u\)
+puts \(u\) in this space. It follows that \(A^{g+j}u\) belongs to
+\(\Span\{u,A^j u\}\), which is killed by \(y\), a contradiction.
+
+Thus \(y A^{g+j}u=0\) for all these \(j\). In the expansion of
+\(A^n u\) this successively kills the coefficients on
+\(e_g,e_{g-1},\ldots,e_2\), by applying \(y,yA,\ldots,yA^{g-2}\).
+So \(P_A=z^n-c_1 z-c_0\) with \(c_0\ne0\). By \eqref{eq:secular}
+we get \((A-c_1 R)^n=c_0 I\), whence \(I\in S^L\).
+But \(yx\ne0\), since the matrix \((v A^{i+j}u)_{0\le i,j<g}\)
+has ones on the antidiagonal and zeros before it. Thus no nonzero
+column in \(\ker y\) is killed by the first \(g\) rows.
+This contradicts \eqref{eq:last}.
+
+It follows that \(h(0)\ne0\), so \eqref{eq:secular} gives a
+singular \(C=A+tR\), necessarily nilpotent. In the basis
+\(e_i=C^i u\) we have \(C=J\) and \(v=e_{g-1}^*+\beta e_g^*\)
+with \(\beta\ne0\) by cyclicity. Replacing \(C\) by
+\(\beta^{-1}C\) and rescaling \(v\) in the new cyclic basis
+normalizes \(\beta=1\).
+
+It remains to exclude further generators. Put \(f_j=vJ^j\) and
+take \(D\in S\). By \eqref{eq:profile},
+\[
+      D e_i=a_i e_{i+1},\qquad f_j D=b_j f_{j+1}
+                   \qquad(0\le i,j\le g-2).
+\]
+Evaluation of \(f_j D e_i\) gives \(a_i=b_j\) whenever
+\(i+j=g-2\) or \(g-1\). These equalities link all the coefficients.
+Subtract their common value times \(J\) from \(D\), so all these
+images are zero. By \eqref{eq:profile} again,
+\[
+ D e_{g-1}\in U_g=\Span\{e_0,e_g\},\qquad
+ D e_g\in U_{g+1}=\Span\{e_0,e_1\}.
+\]
+Here \(e_0\in U_{g+1}\) follows from \(R e_g=e_0\).
+The vanishing of \(f_0D\) and \(f_{g-2}D\) leaves only the image
+line \(K e_0\). The row \(f_{g-1}D\) belongs to
+\(F_g=\Span\{v,f_g\}\) and kills \(e_0\), whereas \(f_g e_0=1\).
+Thus it is a multiple of \(v\). Since \(f_{g-1}e_0=1\),
+the remaining \(D\) is a multiple of \(R\). This proves that
+\(S=S_{\rm I}\) in the chosen basis.
+
+\section{A return after \texorpdfstring{\(n\)}{n} letters}\label{sec:longreturn}
+
+Now \(g=n\) and \(h=1\). Choose the unique singular \(C=A+tR\).
+In the basis \(e_i=C^i u\), \(0\le i<n\), we have \(v=e_{n-1}^*\).
+We first treat the case when \(C\) is not nilpotent.
+
+\subsection{The last missing length and the companion coefficients}
+
+By Lemma~\ref{lem:core} we may write
+\[
+               P_C(z)=z^n+\sum_{j=1}^{n-1}c_j z^{n-j},
+               \qquad c_{n-1}\ne0.
+\]
+Take nonzero \(x,y\) with \(Cx=0=yC\). We have \(yu\ne0\)
+and \(vx\ne0\) by cyclicity. Put \(d_j=vC^{n-1+j}u\) for \(j\ge0\).
+Equation~\eqref{eq:secular} gives
+\begin{equation}\label{eq:recip}
+   \sum_{j\ge0} d_j t^j=\left(1+\sum_{j=1}^{n-1}c_j t^j\right)^{-1}.
+\end{equation}
+In particular \(d_0=1\). Let \(H\) be the additive semigroup with
+zero generated by the \(n+j\) for which \(d_j\ne0\). For any
+\(k\in H\), a product of length \(k+1\) in \(C,R\) is a nonzero
+multiple of \(R\). Indeed the intervening gaps contract by
+\(R C^{n-1+j}R=d_j R\). Thus Lemma~\ref{lem:core} implies
+\begin{equation}\label{eq:gap}
+                       L-1\notin H.
+\end{equation}
+
+Invert the series in \eqref{eq:recip}. Since \(c_{n-1}\ne0\),
+the integer \(n-1\) is a sum of positive indices \(j\) with
+\(d_j\ne0\). A sum with at most \(n-2\) terms could be padded
+by zeros to \(n-2\) terms, putting
+\((n-2)n+(n-1)=L-1\) in \(H\). Hence a representation must use
+\(n-1\) ones. Now any \(d_j\ne0\) for \(2\le j\le n-1\) would
+give a shorter representation by taking \(j\) and \(n-1-j\)
+ones. This proves
+\[
+          d_1\ne0,\qquad d_2=\cdots=d_{n-1}=0,\qquad
+          c_j=(-d_1)^j\quad(1\le j<n).
+\]
+Rescale \(C\) by \((-d_1)^{-1}\) and renormalize \(v\) in the new
+cyclic basis. Then \(c_j=1\) for all \(j\), as in \(S_{\rm II}\).
+In particular \eqref{eq:recip} becomes
+\[
+                 \sum_{j\ge0} d_j t^j=\frac{1-t}{1-t^n},
+                 \qquad H=\langle n,n+1\rangle .
+\]
+
+\subsection{Exclusion of additional directions}
+
+For a nonnegative \(k\notin H\) one has \(L-1-k\in H\). Indeed
+write \(k=an+b\) with \(0\le b<n\). Membership in \(H\) is
+equivalent to \(a\ge b\), and
+\(L-1-k=(n-2-a)n+(n-1-b)\).
+The return lengths already realized by \(C,R\) therefore force
+\[
+       y S^k u=0,\qquad v S^k x=0,\qquad v S^{k-1}u=0
+                                \qquad(k\notin H,\ k\ge1).
+\]
+For the first two equalities complete a word to length \(L\) by a
+multiple of \(R\) of length \(L-k\) on the appropriate side. For the
+third equality use \(R\) on one side and that multiple on the other.
+Each completed product is killed by \(y(-)x\).
+
+Put \(f_a=v C^a\). We may choose \(x=\sum_{b=0}^{n-1}e_b\) and
+\(y=\sum_{a=0}^{n-1}f_a\), by the characteristic polynomial and
+cyclicity. For any \(D\in S\) its array
+\[
+                     m_{ab}=f_a D e_b,\qquad 0\le a,b<n,
+\]
+is supported where \(a+b+2\in H\). This leaves only the
+antidiagonals \(a+b=n-2,n-1\) and the corner \(a=b=n-1\).
+Every row and every column except the last has sum zero, by the
+first two equalities above at lengths \(a+1\) and \(b+1\).
+Thus all entries on the first antidiagonal agree and those on
+the second are their negatives. Indeed each consecutive pair on
+the first is linked through the second by a row and a column sum.
+Only the corner remains free. Since both lists \(f_a,e_b\) are
+bases and \(C,R\) are independent, this proves \(S=S_{\rm II}\).
+
+Conversely, in \(S_{\rm II}\) the rows and columns are cyclic, and
+\(H=\langle n,n+1\rangle\) is cofinite. Hence all \(n^2\) basis
+matrices \(C^i R C^j\), \(0\le i,j<n\), occur up to nonzero scalars
+at every sufficiently large length. Every word of length \(L\)
+surviving between \(y\) and \(x\) would start and end in \(R\),
+requiring \(L-1\in H\). This is impossible by the residue test.
+The upper estimate in the proof of Lemma~\ref{lem:core} now gives
+equality, since \(C\) has a simple zero eigenvalue. For \(S_{\rm I}\)
+the basis in Section~\ref{sec:sharp} already gives equality.
+
+\subsection{The pure cycle}
+
+Suppose that \(C\) is nilpotent, so \(C=J\). We give the translated
+shift argument of \cite[Section 5]{TS} in a form valid in all
+characteristics. Put \(T=J+R\) and \(B=S^n\). Then \(T\) cycles
+the basis vectors, with indices modulo \(n\). The space \(B\)
+contains \(I\), all diagonal units \(T^i R T^{n-1-i}\) and all
+cyclic conjugates of \(T^{-1}D\) for \(D\in S\). We have
+\[
+             \dim B e_0=\dim e_{n-1}^* B=2.
+\]
+Both dimensions are at least two by strict growth at steps of \(n\).
+If either were larger, the corresponding space would be full by
+length \(n(n-2)\), giving \(\ell(S)\le L\) by the return estimate.
+
+Let \(Z_D\) denote the off-diagonal part of \(T^{-1}D\). Some
+\(Z_D\) is nonzero, since otherwise every generator would take
+each basis vector into the next line and primitivity would fail.
+The column dimension shows that for a fixed nonzero \(z\)
+supported on a set \(J_0\subseteq\{1,\ldots,n-1\}\) we have
+\[
+                      Z_D e_i=\alpha_i(D) T^i z
+\]
+for every \(D,i\), by translating to column zero. Similarly, by
+translating to row \(n-1\), every nonzero row of any \(Z_D\)
+has the same set of row minus column offsets. This set is \(J_0\)
+since their union is \(J_0\).
+
+Fix \(D\) with \(Z_D\ne0\) and set \(E=\{i:\alpha_i(D)\ne0\}\).
+For \(i\in E\) and \(r,t\in J_0\) the entry in row \(i+r\),
+column \(i+r-t\) is nonzero. Thus \(E\) is invariant under all
+differences of members of \(J_0\). The flag \(D e_i\in
+\Span\{e_0,\ldots,e_{i+1}\}\) for \(i<n-1\) also gives
+\[
+                  E\subseteq[n-1-\min J_0,n-1].
+\]
+Indeed any shift by \(1+r\) must wrap around the cycle. If
+\(|J_0|\ge2\), let \(a\) be the greatest common divisor of \(n\)
+and these differences. Then \(E\) contains a full residue class
+modulo \(a\), so \(\min E\le a-1\) and \(\min J_0\ge n-a\).
+Two distinct members of \(J_0\) would differ by at least \(a\)
+within this interval of \(a\) integers. Therefore \(J_0=\{r\}\),
+and \(\gcd(n,r)=1\) since otherwise the possible shifts \(1,1+r\)
+give a common grading incompatible with primitivity.
+
+In fact \(i\ge r\) for every \(i\in E\). Otherwise put \(j=i+n-r\)
+and consider
+\[
+                    T^{n-1-j}D T^{j-i-1}D T^i e_0 .
+\]
+Taking both exceptional shifts uses column \(i\) of \(D\) twice
+and gives a nonzero coefficient at \(e_{2r}\). All other paths
+end at \(e_0\) or \(e_r\). These three positions are distinct by
+coprimality and \(n\ge3\), contrary to \(B e_0=\Span\{e_0,e_r\}\).
+Now
+\[
+                E\subseteq[\max(r,n-1-r),n-1].
+\]
+No nonzero translation preserves \(E\), since otherwise it would
+contain a residue class modulo a proper divisor \(a\) of \(n\),
+with an index at most \(a-1<\max(r,n-1-r)\).
+
+Each cyclic translate of the weighted shift \(Z_D\) belongs to
+\(B\). To realize the matrix unit from \(e_i\) to \(e_{i+hr}\) for
+\(0\le h\le n-2\), project onto \(e_i\), use \(h\) translates
+keeping its image nonzero and pad to \(n-1\) factors with \(I\).
+For \(h=n-1\) omit the projection. At each step discard one of
+the other input columns. After \(t\) steps the desired column and
+any surviving column \(j\ne i\) are at \(i+tr,j+tr\).
+A translate of \(E\) contains the first position and omits the
+second, by the absence of a period. Thus \(n-1\) steps leave
+exactly the desired column. Coprimality gives every matrix unit
+in \(B^{n-1}=S^L\), a contradiction.
+
+\subsection{Similarity over the ground field}
+
+Each displayed pencil has exactly two singular lines. The rank-one
+line is unique since \(n\ge3\), and the rank-\((n-1)\) line is
+nilpotent in the first case and has a simple zero eigenvalue in
+the second. This distinguishes the two classes.
+
+If the pencil was initially defined over \(F\), its unique rank-one
+line is defined over \(F\) as well. To see this even for imperfect
+fields, the two-by-two minors on the projective line of the pencil
+have a unique common zero, simple for at least one minor. Indeed at
+a rank-one matrix \(R\) vanishing of all first derivatives in the
+direction of an invertible member \(D\) would imply
+\(D(\ker R)\subseteq\im R\), by writing \(R\) as a matrix unit
+in separate row and column bases. This is impossible for \(n\ge3\).
+Thus the homogeneous greatest common divisor of the minors over
+\(F\) is linear. The other singular line is then defined over \(F\)
+by factoring the determinant, whose two multiplicities are
+\(n-1\) and one. Choose \(R=uv\) and the other singular generator
+\(C\) over \(F\). The cyclic basis \(C^i u\) and the normalizations
+in Sections~\ref{sec:shortreturn} and \ref{sec:longreturn} use only
+field operations. This completes the proofs of Theorems~\ref{thm:main}
+and \ref{thm:eq}.
+
+
+
+\section{The sharp bound without rank-one matrices}\label{sec:second}
+
+Example 1 of \cite{Sanz} attains length \(L=n^2-n\) using a
+rank-one matrix. The next result concerns spaces that exclude
+every such matrix, even over the algebraic closure.
+
+\begin{theorem}\label{thm:second}
+Let \(n\ge3\). Among primitive spaces containing no rank-one
+matrix, the largest \(\ell(S)\) is \(n^2-n\) over every field.
+The same maximum holds if we impose the rank restriction after
+scalar extension. In each size there is a pencil attaining this
+maximum for which \(S^{L-1}x\ne V\) for some nonzero \(x\).
+\end{theorem}
+
+\begin{proof}
+The upper bound follows from Theorems~\ref{thm:main}
+and \ref{thm:eq}. We use the following simple test for
+primitivity. If \(uv\in S^d\) has rank one, the cumulative
+column and row orbits of \(u,v\) span their respective spaces,
+and \(vS^{a-d}u,vS^{b-d}u\) are nonzero for coprime \(a,b\ge d\),
+then \(S\) is primitive. Indeed multiplying copies of \(uv\)
+with these intervening words gives \(uv\) up to a scalar at
+every length \(d+ia+jb\) with \(i,j\ge0\). These include all
+large lengths, so fixed words on both ends supply a basis of
+outer products at every sufficiently large length.
+
+For \(n\ge4\), put \(h=n-1\) and take the span of
+\[
+             B=\sum_{i=1}^{h-1} e_{i+1}e_i^*,\qquad
+             C=e_1 e_0^*+e_0(e_{h-1}^*+e_h^*).
+\]
+The matrix \(C\) has rank two and every \(B+tC\) has rank at
+least \(h-1\), by restricting to columns \(1,\ldots,h-1\) and
+rows \(2,\ldots,h\). We have \(C^2=e_1(e_{h-1}^*+e_h^*)\).
+The column orbit under \(B\) gives \(e_1,\ldots,e_h\) and
+applying \(C\) gives \(e_0\). The first \(h\) rows obtained by
+powers of \(B\) on \(e_{h-1}^*+e_h^*\) span the rows with zero
+entry at 0, and \(e_1^*C=e_0^*\). The two intervening words
+\(B^{h-2},B^{h-1}\) give returns of lengths \(h,h+1\).
+This proves primitivity.
+
+Set \(x=\sum_{i=1}^h(-1)^{h-i}e_i\). The row factors in \(C\)
+give \(CB^j x=0\) for \(0\le j<h-1\) and
+\(CB^{h-1}x=(-1)^{h-1}e_0\). As \(B^h=0\), this forces
+\(S^h x=K e_0\) over the algebraic closure.
+Starting at \(e_0\), the only possible lengths for reaching \(e_h\)
+are \(h+ah+b(h+1)\) with \(a,b\ge0\). Indeed a return to zero
+takes \(h\) or \(h+1\) letters, and the last segment takes \(h\).
+At length \(L-1\) the remaining time after reaching zero from
+\(x\) is \(h^2-1\), and \(h^2-h-1\) is the largest gap of
+\(\langle h,h+1\rangle\). Hence \(e_h^* S^{L-1}x=0\).
+
+For \(n=3\) return to the pencil from the introduction, given by
+\[
+              A=(e_1,\ 0,\ e_0),\qquad
+              B=(0,\ e_0+e_2,\ e_0).
+\]
+The two generators have rank two, and every combination with
+both coefficients nonzero has independent first two columns.
+Here \(A^2=e_1e_2^*\), and \(B,BAB\) give returns of lengths
+three and five. The columns \(e_1,B e_1,B^2 e_1\) and the rows
+\(e_2^*,e_2^* B,e_2^* BA\) are bases, so primitivity follows.
+Starting from \(e_2\), the first three images are the lines of
+\(e_0,e_1,e_0+e_2\). The fourth and fifth images are
+\(\Span\{e_0,e_1\}\) and \(\Span\{e_1,e_0+e_2\}\), respectively.
+This gives the required defect at length five.
+\end{proof}
+
+\section{The number of extremal spaces over a finite field}\label{sec:finite}
+
+\begin{corollary}\label{cor:finite}
+Over \(\FF_s\), the number of distinct primitive subspaces of
+\(M_n(\FF_s)\) attaining the largest index, for \(n\ge2\), is
+\[
+             \frac{a_n}{s-1}\prod_{i=0}^{n-1}(s^n-s^i),
+             \qquad a_2=1,\quad a_n=2\quad(n\ge3).
+\]
+\end{corollary}
+
+\begin{proof}
+An invertible matrix \(P\) stabilizing either pencil fixes the
+two singular lines individually, by their ranks or, in size two,
+by nilpotence. Thus \(P e_0=\beta e_0\) from the image of the
+distinguished rank-one generator. If \(P\) scales the shift
+generator by \(\alpha\) under conjugation, then
+\(P e_i=\beta\alpha^i e_i\) for every \(i\). In the first pencil
+the adjacent nonzero entries in \(e_{n-2}^*+e_{n-1}^*\) force
+\(\alpha=1\). In the second the trace of \(C\) is \(-1\), again
+forcing \(\alpha=1\). Hence each stabilizer consists of the
+scalar matrices. Count ordered bases and divide by \(s-1\)
+for each similarity class.
+\end{proof}
+
+\section{Extremal quantum channels}\label{sec:channels}
+
+Let \(\Phi(Z)=\sum_i A_i Z A_i^*\) be a trace-preserving
+completely positive map on \(M_n(\C)\), with Kraus span
+\(S=\Span\{A_i\}\). Write \(p(\Phi)\) for the first positive
+power taking all nonzero positive semidefinite inputs to positive
+definite matrices, and \(i(\Phi)\) for the first power with Choi
+rank \(n^2\). The channel is primitive if \(p(\Phi)\) is finite.
+By \cite[Propositions 1 and 3]{Sanz}, primitivity is equivalent to
+eventual full Kraus rank and \(p(\Phi)\le i(\Phi)=\ell(S)\).
+Indeed the Choi matrix of a power is a sum of outer products of
+the vectorized Kraus words, and the range of
+\(\Phi^j(xx^*)\) is \(S^j x\). See also \cite[Section 10]{Yu}
+for the upper bound and sharp examples over \(\C\).
+For the two-Kraus lower bounds and the smaller bistochastic
+indices in low dimensions, see \cite[Theorem 4.1]{Vats} and
+\cite[Theorems 2, 5 and 6]{Pullagurla}.
+
+\begin{theorem}\label{thm:channels}
+For a primitive channel in size \(n\ge2\), we have
+\[
+   p(\Phi)=n^2-n+1\quad\Longleftrightarrow\quad i(\Phi)=n^2-n+1 .
+\]
+These equalities hold precisely when \(S\) is similar to one of
+the pencils in Theorem~\ref{thm:eq}.
+For each such pencil the extremal channels up to unitary
+conjugacy are in bijection with the positive definite two-by-two
+Hermitian matrices of trace one. If \(\Phi\) is also unital
+and hence bistochastic, then \(p(\Phi)\le i(\Phi)\le n^2-n\).
+For \(n\ge3\), among primitive channels whose Kraus span contains
+no rank-one matrix, the maximum of each index is \(n^2-n\).
+\end{theorem}
+
+\begin{proof}
+It suffices for the equivalence to check that \(S^L x\ne\C^n\)
+for some \(x\ne0\) in each listed case. For \(n\ge3\) this follows
+from \eqref{eq:last} and Lemma~\ref{lem:core}. For \(n=2\) we have
+\(S_{\rm I}(e_0-e_1)=\C e_1\) and \(S_{\rm I}^2(e_0-e_1)=\C e_0\).
+Strict positivity persists once obtained, since \(SV=V\).
+
+\smallskip
+\noindent\textit{Normalization and unitary conjugacy.}
+Fix the ordered generators \(A_1,A_2\) of a listed pencil.
+For \(G=(g_{ij})\) positive definite Hermitian with trace one put
+\[
+                  \Psi_G(Z)=\sum_{i,j=1}^2 g_{ij} A_i Z A_j^*.
+\]
+The span of its Kraus matrices is the given pencil, by factoring
+\(G\). We recall the normalization argument of
+\cite[Section 10]{Yu}. Let \(\Psi_G^*\) denote the adjoint for
+the Hilbert--Schmidt inner product. The map
+\(H\mapsto \Psi_G^*(H)/\tr\Psi_G^*(H)\) is continuous on the
+positive semidefinite matrices of trace one, since \(\Psi_G(I)\)
+is positive definite. Brouwer's theorem gives a fixed point
+\(H_G\), with \(\Psi_G^*(H_G)=\rho_G H_G\) for \(\rho_G>0\).
+A power of the adjoint has full Kraus span, so \(H_G\) is positive
+definite. This normalized eigenmatrix is unique. Indeed given
+two such eigenmatrices \(X,Y\) with eigenvalues \(\alpha\ge\beta\),
+take the least \(t\) with \(tY-X\ge0\). Then
+\(\Psi_G^*(tY-X)\le\beta(tY-X)\), contradicting strict positivity
+of a power on the singular matrix \(tY-X\) unless it vanishes.
+
+For invertible \(P\) write \(\Gamma_P(Z)=PZP^*\).
+The normalized channel is
+\[
+               \Phi_G=\rho_G^{-1}
+                   \Gamma_{H_G^{1/2}}\Psi_G\Gamma_{H_G^{-1/2}} .
+\]
+It preserves trace by the eigenmatrix equation. More generally
+this normalization applies to any primitive Kraus span, so
+Theorem~\ref{thm:second} and its deficient column give the
+claimed maximum of both indices under the rank restriction.
+
+Every channel with span similar to the chosen pencil is
+\(c\,\Gamma_P\Psi_G\Gamma_{P^{-1}}\) for some \(c>0\).
+Indeed its Kraus matrices are linear combinations of the
+conjugated generators and the coefficient matrix has rank two.
+Trace preservation forces \(P^*P\) proportional to \(H_G\) and
+\(c=\rho_G^{-1}\). Polar decomposition therefore gives unitary
+conjugacy to \(\Phi_G\).
+
+If \(\Phi_G,\Phi_{G'}\) are conjugate by a unitary \(U\) taking
+the first to the second, then
+\(H_{G'}^{-1/2} U H_G^{1/2}\) stabilizes the original pencil.
+The scalar-stabilizer proof of Corollary~\ref{cor:finite} works
+over \(\C\), so \(\Psi_G,\Psi_{G'}\) are proportional. The four
+outer products of the two independent vectorized generators are
+linearly independent, hence \(G,G'\) are proportional and equal
+by their traces.
+
+\smallskip
+\noindent\textit{Exclusion of bistochastic channels.}
+Suppose also \(\Phi(I)=I\). Choose a minimal Kraus representation, which has two matrices
+by the Choi rank, and perform a unitary change of Kraus basis so that one is
+\(R=t u v^*\), with \(t>0\) and \(u,v\) unit vectors, in the
+distinguished rank-one direction. For the other matrix \(D\),
+\[
+            D^*D=I-t^2vv^*,\qquad DD^*=I-t^2uu^* .
+\]
+Thus \(D\) is isometric from \(v^\perp\) onto \(u^\perp\)
+and \(Dv\in\C u\). Subtracting a multiple of \(R\) gives a
+partial isometry \(C\) with kernel \(\C v\) and image
+\(u^\perp\). It lies on the other singular line.
+
+In the first class \(C^n=0\). As \(CC^*=I-uu^*\), telescoping gives
+\[
+                  I=\sum_{j=0}^{n-1}(C^j u)(C^j u)^* .
+\]
+These \(n\) vectors are orthonormal and the last spans \(\ker C\).
+Hence \(v^* C^{n-2}u=0\), contradicting the first return of length
+\(n-1\). In the second class \(v^* C^j u=0\) for \(j<n-1\).
+Since \(C\) preserves inner products on \(v^\perp\) and its image
+is orthogonal to \(u\), the vectors \(u,Cu,\ldots,C^{n-1}u\)
+are again orthonormal. The first \(n-1\) span \(v^\perp\),
+so \(C^{n-1}u\in\C v\) and \(C\) is nilpotent. This contradicts
+its simple zero eigenvalue.
+\end{proof}
+
+\smallskip
+\noindent\textit{Finite checks.}
+The accompanying program \texttt{check.py} uses exact arithmetic.
+It enumerates all two-dimensional subspaces of \(M_n(\FF_2)\)
+by reduced echelon bases. Of the 35 spaces for \(n=2\), six first
+fill at length three. Of the \(43{,}435\) spaces for \(n=3\), 336
+first fill at length seven. In every one of the latter spaces
+the three nonzero matrices have ranks \(1,2,3\). The program
+constructs the similarity orbits independently and compares them
+element by element with these lists. Their sizes are six in size
+two and \(168,168\) in size three, as predicted by
+Corollary~\ref{cor:finite}. For the normal forms in dimensions
+\(2\) through \(9\), the program checks the last two dimensions
+\(n^2-1,n^2\) over the prime fields of orders \(2,3,5,7,11\).
+Over the same fields it checks the ranks, first full length and
+deficient column in Theorem~\ref{thm:second} in sizes three to
+nine. It also tests the counting assertion of
+Lemma~\ref{lem:binary} on binary periods through length 13.
+The proofs above are independent of these computations.
+
+\Needspace{12\baselineskip}
+\section*{Acknowledgment}
+I asked Astra, an AI assistant from OpenAI, to seek prominent
+problems and to test whether ideas from other settings could yield
+stronger conclusions. Astra selected the quantum Wielandt problem,
+located the earlier results, developed the argument in arbitrary
+characteristic and the equality classification, checked the proofs,
+implemented the finite computations and drafted the manuscript.
+An independent review by a second Astra agent identified two
+gaps in the treatment of a row outside a cycle and supplied the
+return-matrix argument in Proposition~\ref{prop:cycle}.
+The row and commutator reductions in Sections~\ref{sec:rows}--\ref{sec:short}
+owe their framework to Yu.
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{PG}
+D. Pérez-García, F. Verstraete, M. M. Wolf and J. I. Cirac,
+Matrix product state representations,
+\emph{Quantum Inf. Comput.} \textbf{7} (2007), 401--430.
+\href{https://arxiv.org/abs/quant-ph/0608197}{arXiv:quant-ph/0608197}.
+
+\bibitem{Sanz}
+M. Sanz, D. Pérez-García, M. M. Wolf and J. I. Cirac,
+A quantum version of Wielandt's inequality,
+\emph{IEEE Trans. Inform. Theory} \textbf{56} (2010), 4668--4673.
+\href{https://doi.org/10.1109/TIT.2010.2054552}{doi:10.1109/TIT.2010.2054552}.
+
+\bibitem{MS}
+M. Michałek and Y. Shitov,
+Quantum version of Wielandt's inequality revisited,
+\emph{IEEE Trans. Inform. Theory} \textbf{65} (2019), 5239--5242.
+\href{https://doi.org/10.1109/TIT.2019.2897772}{doi:10.1109/TIT.2019.2897772}.
+
+\bibitem{Shpre}
+Y. Shitov, Growth in matrix algebras and a conjecture of
+Pérez-García, Verstraete, Wolf and Cirac, preprint (2023).
+\href{https://rxiv.org/pdf/2308.0028v1.pdf}{viXra:2308.0028v1}.
+
+\bibitem{Sh}
+Y. Shitov, Growth in matrix algebras and a conjecture of
+Pérez-García, Verstraete, Wolf and Cirac,
+\emph{Ann. Henri Poincaré} (2026).
+\href{https://doi.org/10.1007/s00023-026-01728-6}{doi:10.1007/s00023-026-01728-6}.
+
+\bibitem{YuL}
+Y. Yu, A better lower bound for the quantum Wielandt inequality:
+injectivity index \(w(n)\ge n^2-n+1\), preprint, 26 November 2026.
+\href{https://doi.org/10.5281/zenodo.24562446}{doi:10.5281/zenodo.24562446}.
+
+\bibitem{Yu}
+Y. Yu, The exact-length quantum Wielandt index of \(D\times D\)
+complex matrix spaces is \(D^2-D+1\), preprint, 12 December 2026.
+\href{https://doi.org/10.5281/zenodo.25127616}{doi:10.5281/zenodo.25127616}.
+
+\bibitem{Vats}
+J. Vats, Exact qutrit quantum Wielandt number, extremal matrix-algebra
+bounds, and quadratic bistochastic separation, preprint, version 1.2.0
+(2026).
+\href{https://doi.org/10.5281/zenodo.24796244}{doi:10.5281/zenodo.24796244}.
+
+\bibitem{Pullagurla}
+A. R. Pullagurla, Quantum Wielandt bounds, multiplicative-index
+sharpness, and exact primitivity indices in low dimensions,
+preprint, 7 December 2026.
+\href{https://doi.org/10.5281/zenodo.24914421}{doi:10.5281/zenodo.24914421}.
+
+\bibitem{Qian}
+QingyunQian, Integer-rank decidability reformulation for word length
+and nilpotent-plus-rank-one classification,
+\href{https://github.com/OpenRSI-Foundation/physics-commons/issues/3012}{Physics Commons, PC-13090, submission 3012} (2026).
+
+\bibitem{Short}
+QingyunQian, A short rank-one return bounds the exact-length index
+with arbitrary generators,
+\href{https://github.com/OpenRSI-Foundation/physics-commons/issues/5189}{Physics Commons, PC-13090, submission 5189} (2026).
+
+\bibitem{Kuang}
+fykuang02, The sharp quantum Wielandt length for spaces containing
+a rank-one matrix,
+\href{https://github.com/fykuang02/PC-13090/tree/v2}{PC-13090, version 2} (2026).
+
+\bibitem{TS}
+Togawa-Sakico, A sharp quantum Wielandt bound for matrix spaces
+containing a rank-one operator,
+\href{https://github.com/Togawa-Sakico/rank-one-wielandt/blob/95b8bb9958b8f9e08ae8514d6f13bebc9164109e/preprint/main.pdf}{GitHub preprint, revision 95b8bb9} (2026).
+\end{thebibliography}
+\end{document}
